@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEROX — Smart Hydration Hardware Launch Template</title>
+  <!-- Google Fonts: Inter & JetBrains Mono for technical specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES & DESIGN TOKENS
+       Customize colors, radii, and typography easily from :root
+       ========================================================================== */
+    :root {
+      /* Dark Theme Surfaces */
+      --bg-dark: #090a0d;
+      --bg-dark-elevated: #12141b;
+      --bg-dark-card: #171a23;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --text-on-dark: #f8fafc;
+      --text-muted-dark: #94a3b8;
+
+      /* Light Theme Surfaces */
+      --bg-light: #ffffff;
+      --bg-light-subtle: #f4f6f9;
+      --bg-light-card: #ffffff;
+      --border-light: #e2e8f0;
+      --text-on-light: #0f172a;
+      --text-muted-light: #475569;
+
+      /* Brand & Accent Colors */
+      --accent: #ff4d1c;
+      --accent-hover: #e63e10;
+      --accent-glow: rgba(255, 77, 28, 0.35);
+      --accent-cyan: #00e5ff;
+      --accent-violet: #9d4edd;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+
+      /* Layout & Radii */
+      --container-max: 1200px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Transitions */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 2rem;
+      }
+    }
+
+    /* Utility Badges & Pills */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .eyebrow-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      color: var(--accent);
+    }
+
+    .eyebrow-light {
+      background: rgba(255, 77, 28, 0.08);
+      border: 1px solid rgba(255, 77, 28, 0.2);
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: var(--radius-full);
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px var(--accent-glow);
+    }
+
+    .btn-secondary-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary-dark:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==========================================================================
+       3. STICKY GLASSMORPHIC TOP NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(9, 10, 13, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-dark);
+      transition: background 0.3s ease;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #ff8a00);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted-dark);
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .bag-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .bag-trigger:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (HIGH-CONTRAST DARK)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding-top: 120px;
+      padding-bottom: 5rem;
+      background: radial-gradient(circle at 75% 30%, rgba(255, 77, 28, 0.16), transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.08), transparent 40%),
+                  var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+      }
+    }
+
+    .social-proof-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      font-size: 0.825rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .stars-inline {
+      color: #fbbf24;
+      letter-spacing: 1px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 6vw, 4.75rem);
+      font-weight: 900;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(95deg, #ffffff 20%, #ff7b54 65%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.225rem);
+      color: var(--text-muted-dark);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.825rem;
+      color: var(--text-muted-dark);
+      border-top: 1px solid var(--border-dark);
+      padding-top: 1.25rem;
+    }
+
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Interactive Hero Hardware Showcase */
+    .hero-showcase {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ambient-ring {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 77, 28, 0.28) 0%, rgba(0, 229, 255, 0.08) 50%, transparent 72%);
+      filter: blur(24px);
+      animation: pulseGlow 5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .bottle-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-color-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .swatch-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .swatch-dot.active {
+      transform: scale(1.18);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 77, 28, 0.35);
+    }
+
+    .scroll-cue {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted-dark);
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       5. HARDWARE MATERIALS & ENGINEERING HIGHLIGHTS (LIGHT SECTION)
+       ========================================================================== */
+    .section-light {
+      background: var(--bg-light);
+      color: var(--text-on-light);
+      padding-block: 5.5rem;
+    }
+
+    .section-light-subtle {
+      background: var(--bg-light-subtle);
+      color: var(--text-on-light);
+      padding-block: 5.5rem;
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding-block: 5.5rem;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    .section-header.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-top: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      opacity: 0.8;
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .material-card {
+      background: var(--bg-light-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+    }
+
+    .material-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.1);
+    }
+
+    .material-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .material-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .material-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .material-card p {
+      font-size: 0.925rem;
+      color: var(--text-muted-light);
+    }
+
+    /* ==========================================================================
+       6. PROBLEM-TO-SOLUTION PERFORMANCE NARRATIVE (DARK CONTRAST BAND)
+       ========================================================================== */
+    .narrative-band {
+      background: linear-gradient(180deg, #090a0d 0%, #11131a 100%);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .metric-value {
+      font-size: 2.75rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-detail {
+      font-size: 0.875rem;
+      color: var(--text-muted-dark);
+    }
+
+    .narrative-callout {
+      margin-top: 3rem;
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 77, 28, 0.14), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 77, 28, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .narrative-callout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE DEVICE SCREEN PREVIEWER ('WHY AEROX')
+       ========================================================================== */
+    .previewer-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .previewer-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .feature-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 560px) and (max-width: 959px) {
+      .feature-tabs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .feature-tab-btn {
+      text-align: left;
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      transition: all 0.22s var(--ease-out);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .feature-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .feature-tab-btn.active {
+      background: rgba(255, 77, 28, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px -10px var(--accent-glow);
+    }
+
+    .tab-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .feature-tab-btn.active .tab-icon-wrap {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .tab-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* Circular AMOLED Lid Hardware Simulator */
+    .lid-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at center, #1b1f2b 0%, #0d0f14 100%);
+      border: 1px solid var(--border-dark);
+    }
+
+    .lid-bezel {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      padding: 16px;
+      background: linear-gradient(145deg, #2b303e, #12141a);
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.75),
+        inset 0 2px 3px rgba(255, 255, 255, 0.18),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.8);
+      display: grid;
+      place-items: center;
+    }
+
+    @media (min-width: 420px) {
+      .lid-bezel {
+        width: 310px;
+        height: 310px;
+      }
+    }
+
+    .amoled-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #030406;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .amoled-ring-svg {
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .amoled-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 8;
+    }
+
+    .amoled-ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 691;
+      stroke-dashoffset: 170;
+      transition: stroke-dashoffset 0.6s var(--ease-out), stroke 0.4s ease;
+    }
+
+    /* UV Sterilization Sweep Animation */
+    .uv-wave {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(157, 78, 221, 0.45) 0%, rgba(0, 229, 255, 0.15) 55%, transparent 75%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .amoled-screen.uv-active .uv-wave {
+      opacity: 1;
+      animation: uvPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes uvPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .screen-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      z-index: 2;
+    }
+
+    .screen-main-stat {
+      font-size: 2.65rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #ffffff;
+      z-index: 2;
+      transition: transform 0.25s ease;
+    }
+
+    .screen-sub-stat {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 0.45rem;
+      z-index: 2;
+    }
+
+    .screen-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 6px;
+      height: 54px;
+      margin-top: 0.6rem;
+      z-index: 2;
+    }
+
+    .screen-bars.visible {
+      display: flex;
+    }
+
+    .screen-bar {
+      width: 10px;
+      border-radius: 4px;
+      background: var(--accent-cyan);
+      transition: height 0.4s ease;
+    }
+
+    .lid-caption {
+      margin-top: 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted-dark);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       8. FOUNDER STORY, ATHLETE PROOF & INFINITE MARQUEE
+       ========================================================================== */
+    .marquee-wrapper {
+      background: var(--accent);
+      color: #ffffff;
+      padding-block: 0.9rem;
+      overflow: hidden;
+      white-space: nowrap;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .story-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .founder-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .founder-quote {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--text-on-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .founder-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .athlete-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .athlete-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .athlete-role {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ==========================================================================
+       9. STEP-BY-STEP PRODUCT CONFIGURATOR ('BUILD YOURS')
+       ========================================================================== */
+    .configurator-section {
+      background: #0c0e13;
+      color: var(--text-on-dark);
+      padding-block: 5.5rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .configurator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .configurator-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .config-step {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .variant-option {
+      text-align: left;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid var(--border-dark);
+      transition: all 0.2s ease;
+    }
+
+    .variant-option:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .variant-option.selected {
+      border-color: var(--accent);
+      background: rgba(255, 77, 28, 0.1);
+    }
+
+    .variant-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .variant-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .stock-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+    }
+
+    .stock-in {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .stock-low {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 38px;
+      height: 38px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .qty-stepper button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .qty-stepper span {
+      min-width: 36px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Step 2: Free Gift & Add-ons */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gift-option {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid var(--border-dark);
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .gift-option.selected {
+      border-color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .addon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+    }
+
+    .addon-item.selected {
+      border-color: var(--accent);
+      background: rgba(255, 77, 28, 0.08);
+    }
+
+    .addon-toggle {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .addon-item.selected .addon-toggle {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Sticky Live Summary Card */
+    .summary-card {
+      position: sticky;
+      top: 92px;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.925rem;
+      padding-block: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .savings-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 1rem;
+    }
+
+    .perks-list {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* ==========================================================================
+       10. SPECIFICATIONS, WARRANTY & ACCORDION FAQ (LIGHT SECTION)
+       ========================================================================== */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .spec-box {
+      background: var(--bg-light-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    .spec-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.55rem;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      color: var(--text-muted-light);
+      font-weight: 500;
+    }
+
+    .spec-val {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Accordion FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-light);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-on-light);
+    }
+
+    .faq-icon {
+      font-size: 1.25rem;
+      font-weight: 400;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s var(--ease-out);
+      padding-inline: 1.5rem;
+      color: var(--text-muted-light);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 240px;
+      padding-bottom: 1.35rem;
+    }
+
+    /* ==========================================================================
+       11. FILTERABLE CUSTOMER REVIEWS (LIGHT SUBTLE SECTION)
+       ========================================================================== */
+    .reviews-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1.25rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-select {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-light-subtle);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-on-light);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .review-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .verified-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .review-variant-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-light-subtle);
+      color: var(--text-muted-light);
+    }
+
+    /* ==========================================================================
+       12. MULTI-COLUMN FOOTER & SLIDE-OVER BAG DRAWER
+       ========================================================================== */
+    .footer {
+      background: #07080b;
+      color: var(--text-muted-dark);
+      padding-top: 4.5rem;
+      padding-bottom: 2.5rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer h4 {
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+    }
+
+    .footer ul a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.825rem;
+    }
+
+    /* Slide-over Bag Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: #11131a;
+      color: #ffffff;
+      border-left: 1px solid var(--border-dark);
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .promo-progress-box {
+      padding: 1rem 1.5rem;
+      background: rgba(255, 77, 28, 0.08);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #ff9e00);
+      width: 50%;
+      transition: width 0.35s ease;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+    }
+
+    .drawer-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border-dark);
+      background: #0c0e13;
+    }
+
+    /* Toast Notification (replaces alert) */
+    .toast-notice {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-full);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      z-index: 1200;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .toast-notice.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY GLASSMORPHIC TOP NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand-logo" aria-label="AEROX Home">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </span>
+        AEROX
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hardware">Hardware</a>
+        <a href="#performance">Performance</a>
+        <a href="#features">Lid Display</a>
+        <a href="#story">Story</a>
+        <a href="#specs">Specs & FAQ</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="bag-trigger" id="openBagBtn" aria-label="Open shopping bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count" id="navBagCount">1</span>
+        </button>
+        <a href="#configurator" class="btn btn-primary nav-cta">Get Yours</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HIGH-CONTRAST DARK HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="social-proof-pill">
+            <span class="stars-inline">★★★★★</span>
+            <span>4.9/5 Rating</span>
+            <span style="opacity:0.4;">|</span>
+            <span>42,000+ Athletes Hydrated</span>
+          </div>
+
+          <h1 class="hero-title">
+            Yes. That’s a Screen.<br />
+            <span>On a Bottle.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Meet <strong>AEROX One</strong>—the first app-free smart hydration vessel with a touch-reactive AMOLED lid display, automatic sip telemetry, and hospital-grade UV-C self-sterilization.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#configurator" class="btn btn-primary">
+              Build Your AEROX — $89
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary-dark">Explore Lid UI</a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="hero-trust-item">✓ Zero App Required</div>
+            <div class="hero-trust-item">✓ 30-Day Battery Life</div>
+            <div class="hero-trust-item">✓ 2-Year Hardware Warranty</div>
+          </div>
+        </div>
+
+        <!-- Interactive Product Visual Showcase -->
+        <div class="hero-showcase">
+          <div class="ambient-ring" id="heroAmbientRing"></div>
+          <div class="bottle-stage">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted-dark); margin-bottom: 1rem;">
+              FINISH: <strong id="heroFinishLabel" style="color:#fff;">OBSIDIAN BLACK</strong>
+            </div>
+
+            <!-- Custom Hardware Vector Illustration -->
+            <svg id="heroBottleSvg" width="210" height="310" viewBox="0 0 220 330" style="margin-inline: auto; transition: filter 0.3s ease;">
+              <defs>
+                <linearGradient id="bottleBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#181b22" id="gradStop1" />
+                  <stop offset="45%" stop-color="#2f3542" id="gradStop2" />
+                  <stop offset="100%" stop-color="#111318" id="gradStop3" />
+                </linearGradient>
+                <linearGradient id="screenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff4d1c" />
+                  <stop offset="100%" stop-color="#ff9e00" />
+                </linearGradient>
+              </defs>
+              <!-- Smart Lid Cap -->
+              <rect x="64" y="16" width="92" height="44" rx="12" fill="#1e222b" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <!-- Glowing AMOLED Top Ring Indicator -->
+              <rect x="74" y="24" width="72" height="10" rx="5" fill="url(#screenGlow)" />
+              <text x="110" y="51" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">78% • 4°C</text>
+              <!-- Neck Collar -->
+              <rect x="58" y="62" width="104" height="12" rx="4" fill="#0f1116" />
+              <!-- Insulated Stainless Steel Body -->
+              <rect x="46" y="74" width="128" height="236" rx="26" fill="url(#bottleBodyGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+              <!-- Vertical Brand Mark -->
+              <text x="110" y="205" fill="rgba(255,255,255,0.28)" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="6" text-anchor="middle" transform="rotate(-90 110 205)">AEROX</text>
+            </svg>
+
+            <div class="hero-color-switcher" aria-label="Preview bottle colors">
+              <button type="button" class="swatch-dot active" style="background:#1c1f26;" data-color="Obsidian Black" data-g1="#181b22" data-g2="#353b48" data-g3="#111318" aria-label="Obsidian Black"></button>
+              <button type="button" class="swatch-dot" style="background:#1d4ed8;" data-color="Cobalt Blue" data-g1="#172554" data-g2="#2563eb" data-g3="#1e3a8a" aria-label="Cobalt Blue"></button>
+              <button type="button" class="swatch-dot" style="background:#f472b6;" data-color="Blush Pink" data-g1="#831843" data-g2="#f472b6" data-g3="#9d174d" aria-label="Blush Pink"></button>
+              <button type="button" class="swatch-dot" style="background:#64748b;" data-color="Titanium Grey" data-g1="#334155" data-g2="#94a3b8" data-g3="#1e293b" aria-label="Titanium Grey"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue">SCROLL ↓ TO INSPECT HARDWARE</div>
+    </section>
+
+    <!-- ======================================================================
+         3A. CORE HARDWARE HIGHLIGHTS & MATERIAL CARDS (LIGHT SECTION)
+         ====================================================================== -->
+    <section id="hardware" class="section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-light">Precision Hardware</span>
+          <h2 class="section-title">Engineered Like a Dive Watch. Built for Daily Impact.</h2>
+          <p class="section-desc">Every surface is purpose-selected to survive gym drops, trail dust, and thousands of thermal cycles without compromising sensor accuracy.</p>
+        </div>
+
+        <div class="materials-grid">
+          <article class="material-card">
+            <div class="material-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <div class="material-tag">01 / Optical Display</div>
+            <h3>Corning® Gorilla® Glass</h3>
+            <p>Scratch-resistant 1.3" circular AMOLED touchscreen with 800-nit peak brightness for crisp readability in direct midday sun.</p>
+          </article>
+
+          <article class="material-card">
+            <div class="material-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <div class="material-tag">02 / Smart Cap Chassis</div>
+            <h3>Aerospace Polymer Lid</h3>
+            <p>BPA-free, high-density composite housing sealed to IPX7 standards with an integrated Time-of-Flight laser intake sensor.</p>
+          </article>
+
+          <article class="material-card">
+            <div class="material-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+              </svg>
+            </div>
+            <div class="material-tag">03 / Thermal Vessel</div>
+            <h3>304 Stainless Steel</h3>
+            <p>Double-wall copper-lined vacuum insulation locks ice-cold temperatures for 24 hours with zero exterior condensation.</p>
+          </article>
+
+          <article class="material-card">
+            <div class="material-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="16" height="10" rx="2"></rect>
+                <line x1="22" y1="11" x2="22" y2="13"></line>
+              </svg>
+            </div>
+            <div class="material-tag">04 / Endurance Power</div>
+            <h3>30-Day Li-Po Battery</h3>
+            <p>Ultra-low-power microcontroller delivers a full month of active tracking per charge via magnetic snap-on USB-C dock.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3B. PROBLEM-TO-SOLUTION PERFORMANCE NARRATIVE (DARK CONTRAST BAND)
+         ====================================================================== -->
+    <section id="performance" class="section-dark narrative-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-dark">The Performance Gap</span>
+          <h2 class="section-title">Just 2% Dehydration Tanks Your Output Before You Feel Thirsty.</h2>
+          <p class="section-desc">By the time thirst signals fire, cognitive focus and neuromuscular power have already dropped. Guessing how much you drank isn't a strategy.</p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">-18%</div>
+            <div class="metric-label">Reaction Time</div>
+            <p class="metric-detail">Slower visual-motor response during high-intensity intervals and late-game plays.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">-24%</div>
+            <div class="metric-label">Sustained Focus</div>
+            <p class="metric-detail">Measurable decline in working memory, decision speed, and tactical concentration.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">-15%</div>
+            <div class="metric-label">Aerobic Endurance</div>
+            <p class="metric-detail">Elevated core heart rate and premature lactate accumulation under thermal load.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">-12%</div>
+            <div class="metric-label">Peak Power Output</div>
+            <p class="metric-detail">Reduced muscular torque and explosive sprint repeatability across sets.</p>
+          </div>
+        </div>
+
+        <div class="narrative-callout">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); font-weight:700; margin-bottom:0.35rem;">THE SOLUTION: MEET AEROX</div>
+            <h3 style="font-size:1.45rem; font-weight:800;">Real-Time Hydration Intelligence Right on Your Lid.</h3>
+            <p style="color:var(--text-muted-dark); font-size:0.95rem; margin-top:0.25rem;">No phone pairing. No manual logging. Glance down and know your exact deficit in 0.2 seconds.</p>
+          </div>
+          <a href="#features" class="btn btn-primary" style="flex-shrink:0;">Test the Interactive Lid</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3C. INTERACTIVE FEATURE & DEVICE SCREEN PREVIEWER ('WHY AEROX')
+         ====================================================================== -->
+    <section id="features" class="section-dark">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow eyebrow-dark">Interactive Lid Simulator</span>
+          <h2 class="section-title">Six Instruments. One Glance.</h2>
+          <p class="section-desc">Tap any capability below to preview how the circular AMOLED lid responds in real time.</p>
+        </div>
+
+        <div class="previewer-layout">
+          <!-- 6 Interactive Feature Selector Buttons -->
+          <div class="feature-tabs" id="featureTabs">
+            <button type="button" class="feature-tab-btn active" data-feature="sip">
+              <span class="tab-icon-wrap">💧</span>
+              <div>
+                <div class="tab-title">Tracks every sip</div>
+                <div class="tab-desc">Laser optical sensor measures exact milliliter intake automatically.</div>
+              </div>
+            </button>
+
+            <button type="button" class="feature-tab-btn" data-feature="goal">
+              <span class="tab-icon-wrap">🎯</span>
+              <div>
+                <div class="tab-title">Sets your daily goal</div>
+                <div class="tab-desc">Calibrates personalized targets based on weight and training intensity.</div>
+              </div>
+            </button>
+
+            <button type="button" class="feature-tab-btn" data-feature="remind">
+              <span class="tab-icon-wrap">⚡</span>
+              <div>
+                <div class="tab-title">Reminds you to drink</div>
+                <div class="tab-desc">Subtle 360° halo pulse alerts you when you fall behind pace.</div>
+              </div>
+            </button>
+
+            <button type="button" class="feature-tab-btn" data-feature="weekly">
+              <span class="tab-icon-wrap">📊</span>
+              <div>
+                <div class="tab-title">Weekly stats</div>
+                <div class="tab-desc">7-day consistency streaks stored directly on-device without an app.</div>
+              </div>
+            </button>
+
+            <button type="button" class="feature-tab-btn" data-feature="temp">
+              <span class="tab-icon-wrap">❄️</span>
+              <div>
+                <div class="tab-title">Shows the temperature</div>
+                <div class="tab-desc">Internal thermal probe displays exact liquid temperature in °C or °F.</div>
+              </div>
+            </button>
+
+            <button type="button" class="feature-tab-btn" data-feature="uv">
+              <span class="tab-icon-wrap">✨</span>
+              <div>
+                <div class="tab-title">UV-C cleans itself</div>
+                <div class="tab-desc">275nm UV-C LED neutralizes 99.9% of odor-causing bio-film in 60s.</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Circular AMOLED Screen Hardware Mockup -->
+          <div class="lid-stage">
+            <div class="lid-bezel">
+              <div class="amoled-screen" id="amoledScreen">
+                <div class="uv-wave"></div>
+                <svg class="amoled-ring-svg" viewBox="0 0 240 240">
+                  <circle class="amoled-ring-bg" cx="120" cy="120" r="110"></circle>
+                  <circle class="amoled-ring-progress" id="amoledRingProgress" cx="120" cy="120" r="110"></circle>
+                </svg>
+
+                <div class="screen-kicker" id="screenKicker">LAST SIP DETECTED</div>
+                <div class="screen-main-stat" id="screenMainStat">+180 mL</div>
+                <div class="screen-sub-stat" id="screenSubStat">2,150 / 2,750 mL Today</div>
+
+                <!-- Optional 7-day bar chart for Weekly Stats mode -->
+                <div class="screen-bars" id="screenBars">
+                  <span class="screen-bar" style="height: 65%;"></span>
+                  <span class="screen-bar" style="height: 85%;"></span>
+                  <span class="screen-bar" style="height: 100%;"></span>
+                  <span class="screen-bar" style="height: 75%;"></span>
+                  <span class="screen-bar" style="height: 95%;"></span>
+                  <span class="screen-bar" style="height: 90%;"></span>
+                  <span class="screen-bar" style="height: 100%; background: var(--accent);"></span>
+                </div>
+              </div>
+            </div>
+            <p class="lid-caption" id="lidCaption">LIVE TELEMETRY: Optical ToF sensor updates within 1.5s of closing the lid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3D. FOUNDER STORY, ATHLETE TESTIMONIALS & INFINITE MARQUEE
+         ====================================================================== -->
+    <div class="marquee-wrapper" aria-hidden="true">
+      <div class="marquee-track">
+        <span>DRINK MORE ◆ SEE IT ◆ TRACK IT ◆ STAY COLD ◆ ZERO APP REQUIRED ◆ UV-C SELF CLEANING ◆</span>
+        <span>DRINK MORE ◆ SEE IT ◆ TRACK IT ◆ STAY COLD ◆ ZERO APP REQUIRED ◆ UV-C SELF CLEANING ◆</span>
+      </div>
+    </div>
+
+    <section id="story" class="section-light-subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-light">Origin & Proof</span>
+          <h2 class="section-title">Built Because We Were Tired of Smart Bottles That Needed a Phone.</h2>
+        </div>
+
+        <div class="story-grid">
+          <div class="founder-card">
+            <p class="founder-quote">
+              “During two-a-day track sessions, I realized nobody pulls out their phone mid-workout to log water in an app. Every ‘smart’ bottle on the market died in three days or lost Bluetooth connection. We spent 18 months prototyping a standalone optical lid that puts crisp, zero-friction telemetry right where your eyes already look.”
+            </p>
+            <div class="founder-meta">
+              <div class="avatar-circle">MK</div>
+              <div>
+                <div style="font-weight:800; font-size:1rem;">Marcus Vance & Elena Cho</div>
+                <div style="font-size:0.85rem; color:var(--text-muted-light);">Co-Founders & Hardware Engineers, AEROX Labs</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="athlete-stack">
+            <article class="athlete-card">
+              <div class="athlete-role">Pro Triathlete • Ironman Finisher</div>
+              <p style="font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">“The pacing ring completely eliminated my late-run cramping. I know my exact intake by mile 10 without touching my phone.”</p>
+              <div style="font-size:0.82rem; color:var(--text-muted-light);">— Jordan Reyes</div>
+            </article>
+
+            <article class="athlete-card">
+              <div class="athlete-role">Strength & Conditioning Coach</div>
+              <p style="font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">“Our entire D1 roster uses AEROX on the turf. The UV-C cycle keeps bottles fresh even after electrolyte mixes.”</p>
+              <div style="font-size:0.82rem; color:var(--text-muted-light);">— Coach Devon Brooks</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. STEP-BY-STEP PRODUCT CONFIGURATOR ('BUILD YOURS')
+         ====================================================================== -->
+    <section id="configurator" class="configurator-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-dark">Direct Launch Offer</span>
+          <h2 class="section-title">Build Your AEROX</h2>
+          <p class="section-desc">Configure your finish, claim your complimentary launch gift, and lock in free express shipping.</p>
+        </div>
+
+        <div class="configurator-grid">
+          <div>
+            <!-- STEP 1: Choose Finish & Quantity -->
+            <div class="config-step">
+              <div class="step-header">
+                <span class="step-badge">1</span>
+                <h3 style="font-size:1.2rem; font-weight:800;">Choose Your Finish (24 oz / 710 mL)</h3>
+              </div>
+
+              <div class="variant-grid" id="variantGrid">
+                <button type="button" class="variant-option selected" data-variant="Obsidian Black" data-price="89" data-swatch="#1c1f26">
+                  <div class="variant-top">
+                    <span class="variant-swatch" style="background:#1c1f26;"></span>
+                    <span class="stock-pill stock-in">In Stock</span>
+                  </div>
+                  <div style="font-weight:700;">Obsidian Black</div>
+                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Matte Powder Coat • $89</div>
+                </button>
+
+                <button type="button" class="variant-option" data-variant="Cobalt Blue" data-price="89" data-swatch="#2563eb">
+                  <div class="variant-top">
+                    <span class="variant-swatch" style="background:#2563eb;"></span>
+                    <span class="stock-pill stock-in">In Stock</span>
+                  </div>
+                  <div style="font-weight:700;">Cobalt Blue</div>
+                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Anodized Satin • $89</div>
+                </button>
+
+                <button type="button" class="variant-option" data-variant="Blush Pink" data-price="89" data-swatch="#f472b6">
+                  <div class="variant-top">
+                    <span class="variant-swatch" style="background:#f472b6;"></span>
+                    <span class="stock-pill stock-low">Low Stock</span>
+                  </div>
+                  <div style="font-weight:700;">Blush Pink</div>
+                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Soft-Touch Matte • $89</div>
+                </button>
+
+                <button type="button" class="variant-option" data-variant="Titanium Grey" data-price="89" data-swatch="#94a3b8">
+                  <div class="variant-top">
+                    <span class="variant-swatch" style="background:#94a3b8;"></span>
+                    <span class="stock-pill stock-in">In Stock</span>
+                  </div>
+                  <div style="font-weight:700;">Titanium Grey</div>
+                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Brushed Raw Steel • $89</div>
+                </button>
+              </div>
+
+              <div class="qty-row">
+                <div>
+                  <div style="font-weight:700;">Quantity</div>
+                  <div style="font-size:0.82rem; color:var(--accent-green);">Buy 2+ to unlock 15% Bundle Discount</div>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                  <span id="qtyValue">1</span>
+                  <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Complimentary Gift & Optional Add-Ons -->
+            <div class="config-step">
+              <div class="step-header">
+                <span class="step-badge">2</span>
+                <h3 style="font-size:1.2rem; font-weight:800;">Select Free Launch Gift & Add-Ons</h3>
+              </div>
+
+              <div style="font-size:0.85rem; color:var(--text-muted-dark); margin-bottom:0.75rem;">
+                Included FREE with your order ($24 value):
+              </div>
+              <div class="gift-grid" id="giftGrid">
+                <button type="button" class="gift-option selected" data-gift="Magnetic Travel Charger">
+                  <div style="font-weight:700; font-size:0.95rem;">Magnetic Snap Charger</div>
+                  <div style="font-size:0.8rem; color:#34d399; font-weight:700;">FREE ($24 Value)</div>
+                </button>
+                <button type="button" class="gift-option" data-gift="Insulated Gym Tumbler Lid">
+                  <div style="font-weight:700; font-size:0.95rem;">Sport Chug Spout Cap</div>
+                  <div style="font-size:0.8rem; color:#34d399; font-weight:700;">FREE ($22 Value)</div>
+                </button>
+              </div>
+
+              <div style="font-size:0.85rem; color:var(--text-muted-dark); margin-bottom:0.75rem;">
+                Optional Performance Upgrades:
+              </div>
+              <div class="addon-list" id="addonList">
+                <div class="addon-item" data-addon-id="dock" data-addon-name="Wireless Charging Dock" data-addon-price="29">
+                  <div>
+                    <div style="font-weight:700;">Weighted Desk Charging Dock</div>
+                    <div style="font-size:0.82rem; color:var(--text-muted-dark);">Drop-in magnetic charging pedestal • +$29</div>
+                  </div>
+                  <button type="button" class="addon-toggle">+ Add</button>
+                </div>
+
+                <div class="addon-item" data-addon-id="sleeve" data-addon-name="Armored Silicone Sleeve" data-addon-price="19">
+                  <div>
+                    <div style="font-weight:700;">Impact Silicone Boot & Grip Sleeve</div>
+                    <div style="font-size:0.82rem; color:var(--text-muted-dark);">Extra drop protection for gym floors • +$19</div>
+                  </div>
+                  <button type="button" class="addon-toggle">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Summary Card -->
+          <aside class="summary-card" aria-label="Order Summary">
+            <div class="savings-pill" id="summarySavingsBadge">You Save $24.00 (Free Launch Gift)</div>
+            <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.75rem;">Your Build Summary</h3>
+
+            <div class="summary-line">
+              <span id="summaryMainLabel">AEROX One — Obsidian Black (×1)</span>
+              <strong id="summaryMainPrice">$89.00</strong>
+            </div>
+            <div class="summary-line">
+              <span id="summaryGiftLabel">Gift: Magnetic Travel Charger</span>
+              <strong style="color:#34d399;">FREE</strong>
+            </div>
+            <div id="summaryAddonsContainer"></div>
+            <div class="summary-line" id="summaryDiscountRow" style="display:none; color:#34d399;">
+              <span>Multi-Bottle Bundle (15% Off)</span>
+              <strong id="summaryDiscountAmount">-$0.00</strong>
+            </div>
+            <div class="summary-line">
+              <span>Express Tracked Shipping</span>
+              <strong style="color:#34d399;">FREE</strong>
+            </div>
+
+            <div class="summary-total">
+              <span style="font-weight:700; color:var(--text-muted-dark);">Total Due</span>
+              <span style="font-size:2rem; font-weight:900; letter-spacing:-0.03em;" id="summaryTotalPrice">$89.00</span>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="addToBagBtn" style="width:100%; font-size:1rem;">
+              Add Build to Bag
+            </button>
+
+            <div class="perks-list">
+              <div>🛡️ 2-Year Full Replacement Warranty included</div>
+              <div>🚚 Ships within 24 hours from local fulfillment</div>
+              <div>↩️ 30-Day risk-free trial & easy returns</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3E. TECHNICAL SPECIFICATIONS, WARRANTY & ACCORDION FAQ (LIGHT SECTION)
+         ====================================================================== -->
+    <section id="specs" class="section-light">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow eyebrow-light">Technical Sheet</span>
+          <h2 class="section-title">Specifications & Warranty</h2>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-box">
+            <h3>Dimensions & Vessel</h3>
+            <div class="spec-row"><span class="spec-key">Capacity</span><span class="spec-val">24 oz / 710 mL</span></div>
+            <div class="spec-row"><span class="spec-key">Height × Diameter</span><span class="spec-val">268 mm × 76 mm</span></div>
+            <div class="spec-row"><span class="spec-key">Empty Weight</span><span class="spec-val">410 g (14.4 oz)</span></div>
+            <div class="spec-row"><span class="spec-key">Cupholder Fit</span><span class="spec-val">Yes (Standard 3" base)</span></div>
+            <div class="spec-row"><span class="spec-key">Thermal Rating</span><span class="spec-val">24h Cold / 12h Hot</span></div>
+          </div>
+
+          <div class="spec-box">
+            <h3>Smart Lid Electronics</h3>
+            <div class="spec-row"><span class="spec-key">Display</span><span class="spec-val">1.3" Circular AMOLED</span></div>
+            <div class="spec-row"><span class="spec-key">Sensors</span><span class="spec-val">Optical ToF + NTC Thermal</span></div>
+            <div class="spec-row"><span class="spec-key">Sterilization</span><span class="spec-val">275nm UV-C LED (60s)</span></div>
+            <div class="spec-row"><span class="spec-key">Battery Runtime</span><span class="spec-val">Up to 30 Days</span></div>
+            <div class="spec-row"><span class="spec-key">Water Rating</span><span class="spec-val">IPX7 Submersible Lid</span></div>
+          </div>
+
+          <div class="spec-box">
+            <h3>In The Box & Coverage</h3>
+            <div class="spec-row"><span class="spec-key">Included Hardware</span><span class="spec-val">Vessel + Smart Lid</span></div>
+            <div class="spec-row"><span class="spec-key">Charging Cable</span><span class="spec-val">Magnetic USB-C Snap</span></div>
+            <div class="spec-row"><span class="spec-key">Care Instructions</span><span class="spec-val">Hand-wash lid / Dishwasher bottle</span></div>
+            <div class="spec-row"><span class="spec-key">Warranty</span><span class="spec-val">2-Year Electronics Coverage</span></div>
+            <div class="spec-row"><span class="spec-key">Returns</span><span class="spec-val">30-Day Money-Back Guarantee</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive Accordion FAQ -->
+        <div class="section-header center" style="margin-bottom:2rem;">
+          <h3 style="font-size:1.85rem; font-weight:900;">Frequently Asked Questions</h3>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>Do I need to download a smartphone app to use AEROX?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              No. AEROX is 100% standalone. You set your weight, activity level, and preferred units directly on the circular touchscreen lid in 15 seconds. All daily tracking, reminders, and 7-day history live on the lid.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How does the bottle measure how much water I drink?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              An eye-safe Time-of-Flight (ToF) laser sensor inside the underside of the lid measures the exact distance to the water surface whenever the bottle rests upright for 1.5 seconds, calculating volume change down to ±5 mL.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Can I wash the smart lid under running water?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes! The smart lid is IPX7 waterproof and safe to rinse and hand-wash with warm soapy water. Simply avoid placing the electronic lid in high-heat dishwasher dry cycles (the stainless steel bottle body is top-rack dishwasher safe).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Is the UV-C sterilization safe to use with electrolyte powders?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. The 275nm UV-C LED activates only when the lid is screwed onto the bottle and breaks down odor-causing bacteria on both the inner walls and water. For best optical accuracy, rinse residue after thick electrolyte mixes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FILTERABLE CUSTOMER REVIEWS SECTION
+         ====================================================================== -->
+    <section id="reviews" class="section-light-subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-light">Verified Buyers</span>
+          <h2 class="section-title">Rated 4.9★ Across 1,420+ Reviews</h2>
+        </div>
+
+        <div class="reviews-controls">
+          <div class="filter-group">
+            <label for="filterRating" style="font-size:0.85rem; font-weight:700;">Rating:</label>
+            <select id="filterRating" class="filter-select">
+              <option value="all">All Stars</option>
+              <option value="5">5 Stars Only</option>
+              <option value="4">4 Stars & Up</option>
+            </select>
+
+            <label for="filterColor" style="font-size:0.85rem; font-weight:700; margin-left:0.5rem;">Finish:</label>
+            <select id="filterColor" class="filter-select">
+              <option value="all">All Colors</option>
+              <option value="Obsidian Black">Obsidian Black</option>
+              <option value="Cobalt Blue">Cobalt Blue</option>
+              <option value="Blush Pink">Blush Pink</option>
+              <option value="Titanium Grey">Titanium Grey</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortReviews" style="font-size:0.85rem; font-weight:700;">Sort by:</label>
+            <select id="sortReviews" class="filter-select">
+              <option value="recent">Most Recent</option>
+              <option value="highest">Highest Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MULTI-COLUMN FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand-logo" style="margin-bottom:0.85rem;">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </span>
+            AEROX
+          </a>
+          <p style="font-size:0.875rem; max-width:260px;">
+            Precision athletic hydration hardware engineered for zero-distraction daily performance.
+          </p>
+        </div>
+
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#configurator">AEROX One Bottle</a></li>
+            <li><a href="#configurator">Charging Dock</a></li>
+            <li><a href="#configurator">Silicone Sleeves</a></li>
+            <li><a href="#configurator">Team & Bulk Orders</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#specs">Technical Specs</a></li>
+            <li><a href="#specs">Warranty & Returns</a></li>
+            <li><a href="#specs">Care & Cleaning Guide</a></li>
+            <li><a href="#specs">Track Your Order</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#performance">Hydration Science</a></li>
+            <li><a href="#reviews">Athlete Reviews</a></li>
+            <li><a href="#configurator">Press & Media Kit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AEROX Wearables Inc. All rights reserved.</span>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SLIDE-OVER SHOPPING BAG DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag Drawer">
+    <div class="drawer-header">
+      <div style="font-weight:800; font-size:1.15rem;">Your Bag (<span id="drawerItemCount">1</span>)</div>
+      <button type="button" id="closeBagBtn" style="font-size:1.4rem; padding:0.25rem 0.5rem;" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="promo-progress-box">
+      <div style="font-size:0.82rem; font-weight:700;" id="promoStatusText">
+        🎉 You unlocked <strong>FREE Express Shipping</strong> + <strong>Free Gift</strong>!
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="promoProgressFill" style="width: 75%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.875rem; color:var(--text-muted-dark);">
+        <span>Shipping & 2-Yr Warranty</span>
+        <span style="color:#34d399; font-weight:700;">INCLUDED FREE</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
+        <span style="font-weight:700;">Subtotal</span>
+        <span style="font-size:1.65rem; font-weight:900;" id="drawerSubtotal">$89.00</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutBtn" style="width:100%;">
+        Proceed to Secure Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Non-blocking Toast Message -->
+  <div class="toast-notice" id="toastNotice" role="status">Added to your bag!</div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    (function () {
+      /* ----------------------------------------------------------------------
+         1. STATE MANAGEMENT
+         ---------------------------------------------------------------------- */
+      const state = {
+        selectedVariant: 'Obsidian Black',
+        unitPrice: 89,
+        quantity: 1,
+        selectedGift: 'Magnetic Travel Charger',
+        addons: [], // { id, name, price }
+        cart: [
+          {
+            id: 'aerox-Obsidian Black',
+            name: 'AEROX One — Obsidian Black',
+            subtitle: 'Includes Free Magnetic Travel Charger',
+            price: 89,
+            qty: 1
+          }
+        ]
+      };
+
+      /* ----------------------------------------------------------------------
+         2. HERO BOTTLE COLOR PREVIEWER
+         ---------------------------------------------------------------------- */
+      const heroSwatches = document.querySelectorAll('.swatch-dot');
+      const heroFinishLabel = document.getElementById('heroFinishLabel');
+      const gradStop1 = document.getElementById('gradStop1');
+      const gradStop2 = document.getElementById('gradStop2');
+      const gradStop3 = document.getElementById('gradStop3');
+
+      heroSwatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          heroSwatches.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          heroFinishLabel.textContent = btn.dataset.color.toUpperCase();
+          gradStop1.setAttribute('stop-color', btn.dataset.g1);
+          gradStop2.setAttribute('stop-color', btn.dataset.g2);
+          gradStop3.setAttribute('stop-color', btn.dataset.g3);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. INTERACTIVE CIRCULAR AMOLED SCREEN PREVIEWER ('WHY AEROX')
+         ---------------------------------------------------------------------- */
+      const featureData = {
+        sip: {
+          kicker: 'LAST SIP DETECTED',
+          main: '+180 mL',
+          sub: '2,150 / 2,750 mL Today',
+          ringOffset: 150,
+          ringColor: '#ff4d1c',
+          showBars: false,
+          uv: false,
+          caption: 'LIVE TELEMETRY: Optical ToF sensor updates within 1.5s of closing the lid.'
+        },
+        goal: {
+          kicker: 'DAILY TARGET',
+          main: '2,750 mL',
+          sub: 'Calibrated: 78 kg • High Output',
+          ringOffset: 0,
+          ringColor: '#10b981',
+          showBars: false,
+          uv: false,
+          caption: 'SMART CALIBRATION: Set weight & sweat intensity directly on-screen—no phone needed.'
+        },
+        remind: {
+          kicker: 'HYDRATION PACE',
+          main: 'DRINK NOW',
+          sub: '140 mL behind hourly pace',
+          ringOffset: 340,
+          ringColor: '#f59e0b',
+          showBars: false,
+          uv: false,
+          caption: 'GENTLE HALO PULSE: Visual ring alerts keep you ahead of dehydration without loud beeps.'
+        },
+        weekly: {
+          kicker: '7-DAY STREAK',
+          main: '94% AVG',
+          sub: '6 of 7 Days Hit Target',
+          ringOffset: 45,
+          ringColor: '#00e5ff',
+          showBars: true,
+          uv: false,
+          caption: 'ON-DEVICE HISTORY: View your full 7-day hydration consistency right on the lid.'
+        },
+        temp: {
+          kicker: 'LIQUID TEMP',
+          main: '3.8 °C',
+          sub: 'Ice Cold • 22h Remaining',
+          ringOffset: 90,
+          ringColor: '#00e5ff',
+          showBars: false,
+          uv: false,
+          caption: 'THERMAL PROBE: Instant internal temperature readout before every sip.'
+        },
+        uv: {
+          kicker: 'UV-C STERILIZING',
+          main: '99.9%',
+          sub: '275nm Cycle • 42s Left',
+          ringOffset: 210,
+          ringColor: '#9d4edd',
+          showBars: false,
+          uv: true,
+          caption: 'SELF-CLEANING LID: Hospital-grade UV-C neutralizes odor-causing bio-film automatically.'
+        }
+      };
+
+      const featureTabBtns = document.querySelectorAll('.feature-tab-btn');
+      const amoledScreen = document.getElementById('amoledScreen');
+      const amoledRingProgress = document.getElementById('amoledRingProgress');
+      const screenKicker = document.getElementById('screenKicker');
+      const screenMainStat = document.getElementById('screenMainStat');
+      const screenSubStat = document.getElementById('screenSubStat');
+      const screenBars = document.getElementById('screenBars');
+      const lidCaption = document.getElementById('lidCaption');
+
+      featureTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          featureTabBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const data = featureData[btn.dataset.feature];
+          if (!data) return;
+
+          screenKicker.textContent = data.kicker;
+          screenKicker.style.color = data.ringColor;
+          screenMainStat.textContent = data.main;
+          screenSubStat.textContent = data.sub;
+          amoledRingProgress.style.strokeDashoffset = data.ringOffset;
+          amoledRingProgress.style.stroke = data.ringColor;
+          lidCaption.textContent = data.caption;
+
+          screenBars.classList.toggle('visible', data.showBars);
+          amoledScreen.classList.toggle('uv-active', data.uv);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. STEP-BY-STEP PRODUCT CONFIGURATOR ('BUILD YOURS')
+         ---------------------------------------------------------------------- */
+      const variantOptions = document.querySelectorAll('.variant-option');
+      const giftOptions = document.querySelectorAll('.gift-option');
+      const addonItems = document.querySelectorAll('.addon-item');
+      const qtyMinus = document.getElementById('qtyMinus');
+      const qtyPlus = document.getElementById('qtyPlus');
+      const qtyValue = document.getElementById('qtyValue');
+
+      function updateConfiguratorSummary() {
+        const baseSubtotal = state.unitPrice * state.quantity;
+        const bundleDiscount = state.quantity >= 2 ? Math.round(baseSubtotal * 0.15) : 0;
+        const addonsTotal = state.addons.reduce((sum, item) => sum + item.price, 0);
+        const finalTotal = baseSubtotal - bundleDiscount + addonsTotal;
+        const totalSavings = 24 + bundleDiscount;
+
+        document.getElementById('summaryMainLabel').textContent =
+          `AEROX One — ${state.selectedVariant} (×${state.quantity})`;
+        document.getElementById('summaryMainPrice').textContent = `$${baseSubtotal.toFixed(2)}`;
+        document.getElementById('summaryGiftLabel').textContent = `Gift: ${state.selectedGift}`;
+
+        const discountRow = document.getElementById('summaryDiscountRow');
+        if (bundleDiscount > 0) {
+          discountRow.style.display = 'flex';
+          document.getElementById('summaryDiscountAmount').textContent = `-$${bundleDiscount.toFixed(2)}`;
+        } else {
+          discountRow.style.display = 'none';
+        }
+
+        const addonsContainer = document.getElementById('summaryAddonsContainer');
+        addonsContainer.innerHTML = state.addons
+          .map(
+            (a) => `
+            <div class="summary-line">
+              <span>${a.name}</span>
+              <strong>+$${a.price.toFixed(2)}</strong>
+            </div>`
+          )
+          .join('');
+
+        document.getElementById('summarySavingsBadge').textContent =
+          `You Save $${totalSavings.toFixed(2)} (Free Gift${bundleDiscount > 0 ? ' + 15% Bundle' : ''})`;
+        document.getElementById('summaryTotalPrice').textContent = `$${finalTotal.toFixed(2)}`;
+      }
+
+      variantOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          variantOptions.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.selectedVariant = btn.dataset.variant;
+          state.unitPrice = Number(btn.dataset.price);
+          updateConfiguratorSummary();
+        });
+      });
+
+      giftOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          giftOptions.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.selectedGift = btn.dataset.gift;
+          updateConfiguratorSummary();
+        });
+      });
+
+      addonItems.forEach((item) => {
+        const toggleBtn = item.querySelector('.addon-toggle');
+        toggleBtn.addEventListener('click', () => {
+          const id = item.dataset.addonId;
+          const name = item.dataset.addonName;
+          const price = Number(item.dataset.addonPrice);
+          const existingIndex = state.addons.findIndex((a) => a.id === id);
+
+          if (existingIndex > -1) {
+            state.addons.splice(existingIndex, 1);
+            item.classList.remove('selected');
+            toggleBtn.textContent = '+ Add';
+          } else {
+            state.addons.push({ id, name, price });
+            item.classList.add('selected');
+            toggleBtn.textContent = '✓ Added';
+          }
+          updateConfiguratorSummary();
+        });
+      });
+
+      qtyMinus.addEventListener('click', () => {
+        if (state.quantity > 1) {
+          state.quantity -= 1;
+          qtyValue.textContent = state.quantity;
+          updateConfiguratorSummary();
+        }
+      });
+
+      qtyPlus.addEventListener('click', () => {
+        if (state.quantity < 10) {
+          state.quantity += 1;
+          qtyValue.textContent = state.quantity;
+          updateConfiguratorSummary();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. SLIDE-OVER BAG DRAWER & LIVE CART RENDERING
+         ---------------------------------------------------------------------- */
+      const bagDrawer = document.getElementById('bagDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const openBagBtn = document.getElementById('openBagBtn');
+      const closeBagBtn = document.getElementById('closeBagBtn');
+      const addToBagBtn = document.getElementById('addToBagBtn');
+      const toastNotice = document.getElementById('toastNotice');
+
+      function showToast(msg) {
+        toastNotice.textContent = msg;
+        toastNotice.classList.add('show');
+        setTimeout(() => toastNotice.classList.remove('show'), 2600);
+      }
+
+      function openDrawer() {
+        bagDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      }
+
+      function closeDrawer() {
+        bagDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }
+
+      openBagBtn.addEventListener('click', openDrawer);
+      closeBagBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      function renderCart() {
+        const container = document.getElementById('cartItemsContainer');
+        const navCount = document.getElementById('navBagCount');
+        const drawerCount = document.getElementById('drawerItemCount');
+        const subtotalEl = document.getElementById('drawerSubtotal');
+        const promoText = document.getElementById('promoStatusText');
+        const promoFill = document.getElementById('promoProgressFill');
+
+        const totalUnits = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        navCount.textContent = totalUnits;
+        drawerCount.textContent = totalUnits;
+        subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+        if (subtotal >= 150) {
+          promoText.innerHTML = '🔥 <strong>VIP Tier Unlocked:</strong> Free Shipping + Free Gift + Priority Handling!';
+          promoFill.style.width = '100%';
+        } else {
+          const remaining = Math.max(0, 150 - subtotal);
+          promoText.innerHTML = `Add <strong>$${remaining.toFixed(0)} more</strong> for VIP Priority Handling (Free Shipping Unlocked!)`;
+          promoFill.style.width = `${Math.min(100, (subtotal / 150) * 100)}%`;
+        }
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `<p style="color:var(--text-muted-dark); text-align:center; margin-top:2rem;">Your bag is currently empty.</p>`;
+          return;
+        }
+
+        container.innerHTML = state.cart
+          .map(
+            (item, idx) => `
+            <div class="cart-item-card">
+              <div>
+                <div style="font-weight:700; font-size:0.95rem;">${item.name}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted-dark); margin-top:0.2rem;">${item.subtitle}</div>
+                <div style="font-weight:800; color:var(--accent); margin-top:0.35rem;">$${(item.price * item.qty).toFixed(2)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <button type="button" data-cart-dec="${idx}" style="width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.1); font-weight:700;">−</button>
+                <span style="font-weight:700; min-width:18px; text-align:center;">${item.qty}</span>
+                <button type="button" data-cart-inc="${idx}" style="width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.1); font-weight:700;">+</button>
+              </div>
+            </div>`
+          )
+          .join('');
+
+        container.querySelectorAll('[data-cart-dec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.cartDec);
+            if (state.cart[idx].qty > 1) {
+              state.cart[idx].qty -= 1;
+            } else {
+              state.cart.splice(idx, 1);
+            }
+            renderCart();
+          });
+        });
+
+        container.querySelectorAll('[data-cart-inc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.cartInc);
+            state.cart[idx].qty += 1;
+            renderCart();
+          });
+        });
+      }
+
+      addToBagBtn.addEventListener('click', () => {
+        const bottleKey = `aerox-${state.selectedVariant}`;
+        const existing = state.cart.find((item) => item.id === bottleKey);
+        const effectiveUnitPrice = state.quantity >= 2 ? Math.round(state.unitPrice * 0.85) : state.unitPrice;
+
+        if (existing) {
+          existing.qty += state.quantity;
+          existing.price = effectiveUnitPrice;
+          existing.subtitle = `Includes Free ${state.selectedGift}`;
+        } else {
+          state.cart.push({
+            id: bottleKey,
+            name: `AEROX One — ${state.selectedVariant}`,
+            subtitle: `Includes Free ${state.selectedGift}`,
+            price: effectiveUnitPrice,
+            qty: state.quantity
+          });
+        }
+
+        state.addons.forEach((addon) => {
+          const existingAddon = state.cart.find((item) => item.id === addon.id);
+          if (existingAddon) {
+            existingAddon.qty += 1;
+          } else {
+            state.cart.push({
+              id: addon.id,
+              name: addon.name,
+              subtitle: 'Hardware Accessory',
+              price: addon.price,
+              qty: 1
+            });
+          }
+        });
+
+        renderCart();
+        openDrawer();
+        showToast(`Added ${state.selectedVariant} build to your bag!`);
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        showToast('Demo Checkout Ready — Connect Stripe or Shopify Storefront API.');
+      });
+
+      /* ----------------------------------------------------------------------
+         6. ACCORDION FAQ INTERACTIVITY
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.faq-question').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          item.classList.toggle('open');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. FILTERABLE & SORTABLE CUSTOMER REVIEWS
+         ---------------------------------------------------------------------- */
+      const reviewsData = [
+        {
+          author: 'Liam K.',
+          rating: 5,
+          variant: 'Obsidian Black',
+          date: 20261208,
+          title: 'Finally a smart bottle that doesn’t need an app',
+          body: 'I’ve tried three other connected bottles and abandoned all of them because Bluetooth sync was annoying. Having the OLED readout right on the cap makes me drink 3L every single day.'
+        },
+        {
+          author: 'Sophia M.',
+          rating: 5,
+          variant: 'Blush Pink',
+          date: 20261205,
+          title: 'Stays ice cold through 90-minute hot yoga',
+          body: 'The finish looks super clean and the UV-C cycle keeps it smelling brand new. Love seeing the exact water temp before taking a sip.'
+        },
+        {
+          author: 'Andre T.',
+          rating: 5,
+          variant: 'Cobalt Blue',
+          date: 20261129,
+          title: 'Battery actually lasts a full month',
+          body: 'Charged it on day one and still at 28% three weeks later with daily gym use. The optical sensor is dead accurate.'
+        },
+        {
+          author: 'Hannah R.',
+          rating: 4,
+          variant: 'Titanium Grey',
+          date: 20261121,
+          title: 'Solid build quality, fits my car cupholder',
+          body: 'Heavy-duty steel construction and crisp screen outdoors. Took one star off only because I wish there was a 32 oz version too!'
+        },
+        {
+          author: 'Carlos D.',
+          rating: 5,
+          variant: 'Obsidian Black',
+          date: 20261114,
+          title: 'Game changer for marathon prep',
+          body: 'The hourly pace reminder ring saved me during long Sunday runs. Worth every penny for serious endurance training.'
+        },
+        {
+          author: 'Maya P.',
+          rating: 5,
+          variant: 'Cobalt Blue',
+          date: 20261102,
+          title: 'Gift for my husband—now I want one',
+          body: 'Bought the Cobalt Blue with the charging dock. The magnetic snap charger feels like Apple-level hardware engineering.'
+        }
+      ];
+
+      const reviewsGrid = document.getElementById('reviewsGrid');
+      const filterRating = document.getElementById('filterRating');
+      const filterColor = document.getElementById('filterColor');
+      const sortReviews = document.getElementById('sortReviews');
+
+      function renderReviews() {
+        const ratingVal = filterRating.value;
+        const colorVal = filterColor.value;
+        const sortVal = sortReviews.value;
+
+        let filtered = reviewsData.filter((r) => {
+          const matchesRating =
+            ratingVal === 'all' ||
+            (ratingVal === '5' && r.rating === 5) ||
+            (ratingVal === '4' && r.rating >= 4);
+          const matchesColor = colorVal === 'all' || r.variant === colorVal;
+          return matchesRating && matchesColor;
+        });
+
+        filtered.sort((a, b) => {
+          if (sortVal === 'highest') return b.rating - a.rating || b.date - a.date;
+          return b.date - a.date;
+        });
+
+        if (filtered.length === 0) {
+          reviewsGrid.innerHTML = `<p style="color:var(--text-muted-light);">No reviews match the selected filters.</p>`;
+          return;
+        }
+
+        reviewsGrid.innerHTML = filtered
+          .map(
+            (r) => `
+            <article class="review-card">
+              <div>
+                <div class="review-header">
+                  <span style="color:#f59e0b; letter-spacing:1px;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                  <span class="verified-badge">✓ Verified Buyer</span>
+                </div>
+                <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.45rem;">${r.title}</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted-light);">${r.body}</p>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; margin-top:0.75rem;">${r.author}</div>
+                <span class="review-variant-tag">Finish: ${r.variant}</span>
+              </div>
+            </article>`
+          )
+          .join('');
+      }
+
+      filterRating.addEventListener('change', renderReviews);
+      filterColor.addEventListener('change', renderReviews);
+      sortReviews.addEventListener('change', renderReviews);
+
+      // Initialize UI on load
+      updateConfiguratorSummary();
+      renderCart();
+      renderReviews();
+    })();
+  </script>
+</body>
+</html>
