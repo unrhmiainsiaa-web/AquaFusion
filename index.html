@@ -3,2794 +3,1057 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AEROX — Smart Hydration Hardware Launch Template</title>
-  <!-- Google Fonts: Inter & JetBrains Mono for technical specs -->
+  <title>Aqua Fusion Bottle | One Bottle, Endless Possibilities</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            slateDark: '#0F172A',
+            ocean: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'scanline': 'scanline 4s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '1', filter: 'drop-shadow(0 0 14px rgba(14, 165, 233, 0.95))' },
+              '50%': { opacity: '0.45', filter: 'drop-shadow(0 0 4px rgba(14, 165, 233, 0.35))' },
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(250%)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    /* ==========================================================================
-       1. CSS CUSTOM PROPERTIES & DESIGN TOKENS
-       Customize colors, radii, and typography easily from :root
-       ========================================================================== */
-    :root {
-      /* Dark Theme Surfaces */
-      --bg-dark: #090a0d;
-      --bg-dark-elevated: #12141b;
-      --bg-dark-card: #171a23;
-      --border-dark: rgba(255, 255, 255, 0.1);
-      --text-on-dark: #f8fafc;
-      --text-muted-dark: #94a3b8;
-
-      /* Light Theme Surfaces */
-      --bg-light: #ffffff;
-      --bg-light-subtle: #f4f6f9;
-      --bg-light-card: #ffffff;
-      --border-light: #e2e8f0;
-      --text-on-light: #0f172a;
-      --text-muted-light: #475569;
-
-      /* Brand & Accent Colors */
-      --accent: #ff4d1c;
-      --accent-hover: #e63e10;
-      --accent-glow: rgba(255, 77, 28, 0.35);
-      --accent-cyan: #00e5ff;
-      --accent-violet: #9d4edd;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
-
-      /* Layout & Radii */
-      --container-max: 1200px;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --radius-full: 9999px;
-
-      /* Typography */
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      /* Transitions */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* ==========================================================================
-       2. RESET & BASE STYLES
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-family: var(--font-sans);
-      background-color: var(--bg-dark);
-      color: var(--text-on-dark);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
     body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090D16;
+      color: #F8FAFC;
       overflow-x: hidden;
     }
 
-    img, svg {
-      display: block;
-      max-width: 100%;
+    /* Hardware Grid Background Pattern */
+    .hardware-grid {
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
+    /* Radial Glow behind Hardware */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.28) 0%, rgba(2, 132, 199, 0.08) 45%, rgba(9, 13, 22, 0) 72%);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090D16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0EA5E9;
     }
 
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .container {
-        padding-inline: 2rem;
-      }
-    }
-
-    /* Utility Badges & Pills */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.4rem 0.85rem;
-      border-radius: var(--radius-full);
-    }
-
-    .eyebrow-dark {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-dark);
-      color: var(--accent);
-    }
-
-    .eyebrow-light {
-      background: rgba(255, 77, 28, 0.08);
-      border: 1px solid rgba(255, 77, 28, 0.2);
-      color: var(--accent);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.875rem 1.75rem;
-      border-radius: var(--radius-full);
-      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 10px 25px -5px var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 15px 30px -5px var(--accent-glow);
-    }
-
-    .btn-secondary-dark {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-dark);
-      color: #ffffff;
-    }
-
-    .btn-secondary-dark:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    /* ==========================================================================
-       3. STICKY GLASSMORPHIC TOP NAVBAR
-       ========================================================================== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 900;
-      background: rgba(9, 10, 13, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-dark);
-      transition: background 0.3s ease;
-    }
-
-    .navbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 1rem;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: -0.04em;
-      color: #ffffff;
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), #ff8a00);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 1.75rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted-dark);
-    }
-
-    @media (min-width: 960px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .bag-trigger {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-dark);
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #ffffff;
-      transition: background 0.2s ease;
-    }
-
-    .bag-trigger:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .bag-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding-inline: 6px;
-      border-radius: var(--radius-full);
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .nav-cta {
-      padding: 0.6rem 1.25rem;
-      font-size: 0.875rem;
-    }
-
-    /* ==========================================================================
-       4. HERO SECTION (HIGH-CONTRAST DARK)
-       ========================================================================== */
-    .hero {
-      position: relative;
-      padding-top: 120px;
-      padding-bottom: 5rem;
-      background: radial-gradient(circle at 75% 30%, rgba(255, 77, 28, 0.16), transparent 45%),
-                  radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.08), transparent 40%),
-                  var(--bg-dark);
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
-
-    @media (min-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 2rem;
-      }
-    }
-
-    .social-proof-pill {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.45rem 1rem;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-dark);
-      font-size: 0.825rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-    }
-
-    .stars-inline {
-      color: #fbbf24;
-      letter-spacing: 1px;
-    }
-
-    .hero-title {
-      font-size: clamp(2.65rem, 6vw, 4.75rem);
-      font-weight: 900;
-      line-height: 1.03;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-title span {
-      background: linear-gradient(95deg, #ffffff 20%, #ff7b54 65%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1.05rem, 2vw, 1.225rem);
-      color: var(--text-muted-dark);
-      max-width: 540px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.825rem;
-      color: var(--text-muted-dark);
-      border-top: 1px solid var(--border-dark);
-      padding-top: 1.25rem;
-    }
-
-    .hero-trust-item {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    /* Interactive Hero Hardware Showcase */
-    .hero-showcase {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ambient-ring {
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 77, 28, 0.28) 0%, rgba(0, 229, 255, 0.08) 50%, transparent 72%);
-      filter: blur(24px);
-      animation: pulseGlow 5s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
-    @keyframes pulseGlow {
-      0% { transform: scale(0.95); opacity: 0.75; }
-      100% { transform: scale(1.08); opacity: 1; }
-    }
-
-    .bottle-stage {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 360px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    .hero-color-switcher {
-      display: flex;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-top: 1.25rem;
-    }
-
-    .swatch-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .swatch-dot.active {
-      transform: scale(1.18);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 77, 28, 0.35);
-    }
-
-    .scroll-cue {
-      margin-top: 3.5rem;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      color: var(--text-muted-dark);
-      opacity: 0.8;
-    }
-
-    /* ==========================================================================
-       5. HARDWARE MATERIALS & ENGINEERING HIGHLIGHTS (LIGHT SECTION)
-       ========================================================================== */
-    .section-light {
-      background: var(--bg-light);
-      color: var(--text-on-light);
-      padding-block: 5.5rem;
-    }
-
-    .section-light-subtle {
-      background: var(--bg-light-subtle);
-      color: var(--text-on-light);
-      padding-block: 5.5rem;
-    }
-
-    .section-dark {
-      background: var(--bg-dark);
-      color: var(--text-on-dark);
-      padding-block: 5.5rem;
-    }
-
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 3rem;
-    }
-
-    .section-header.center {
-      margin-inline: auto;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-top: 0.85rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-desc {
-      font-size: 1.05rem;
-      opacity: 0.8;
-    }
-
-    .materials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .material-card {
-      background: var(--bg-light-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
-    }
-
-    .material-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.1);
-    }
-
-    .material-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #0f172a;
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .material-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .material-card h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 0.6rem;
-    }
-
-    .material-card p {
-      font-size: 0.925rem;
-      color: var(--text-muted-light);
-    }
-
-    /* ==========================================================================
-       6. PROBLEM-TO-SOLUTION PERFORMANCE NARRATIVE (DARK CONTRAST BAND)
-       ========================================================================== */
-    .narrative-band {
-      background: linear-gradient(180deg, #090a0d 0%, #11131a 100%);
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2.5rem;
-    }
-
-    .metric-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .metric-card::before {
+    /* Interactive Bottle Hotspot Pulse */
+    .hotspot-dot::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--accent);
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid #38BDF8;
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
-
-    .metric-value {
-      font-size: 2.75rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .metric-label {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
-
-    .metric-detail {
-      font-size: 0.875rem;
-      color: var(--text-muted-dark);
-    }
-
-    .narrative-callout {
-      margin-top: 3rem;
-      padding: 2rem;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(255, 77, 28, 0.14), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(255, 77, 28, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .narrative-callout {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(1.8);
+        opacity: 0;
       }
-    }
-
-    /* ==========================================================================
-       7. INTERACTIVE DEVICE SCREEN PREVIEWER ('WHY AEROX')
-       ========================================================================== */
-    .previewer-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    @media (min-width: 960px) {
-      .previewer-layout {
-        grid-template-columns: 1fr 1fr;
-        gap: 3.5rem;
-      }
-    }
-
-    .feature-tabs {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-
-    @media (min-width: 560px) and (max-width: 959px) {
-      .feature-tabs {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .feature-tab-btn {
-      text-align: left;
-      padding: 1.15rem 1.35rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-dark);
-      transition: all 0.22s var(--ease-out);
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .feature-tab-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .feature-tab-btn.active {
-      background: rgba(255, 77, 28, 0.14);
-      border-color: var(--accent);
-      box-shadow: 0 10px 25px -10px var(--accent-glow);
-    }
-
-    .tab-icon-wrap {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-
-    .feature-tab-btn.active .tab-icon-wrap {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .tab-title {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .tab-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted-dark);
-    }
-
-    /* Circular AMOLED Lid Hardware Simulator */
-    .lid-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 1.5rem;
-      border-radius: var(--radius-lg);
-      background: radial-gradient(circle at center, #1b1f2b 0%, #0d0f14 100%);
-      border: 1px solid var(--border-dark);
-    }
-
-    .lid-bezel {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      padding: 16px;
-      background: linear-gradient(145deg, #2b303e, #12141a);
-      box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.75),
-        inset 0 2px 3px rgba(255, 255, 255, 0.18),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.8);
-      display: grid;
-      place-items: center;
-    }
-
-    @media (min-width: 420px) {
-      .lid-bezel {
-        width: 310px;
-        height: 310px;
-      }
-    }
-
-    .amoled-screen {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #030406;
-      border: 2px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
-      overflow: hidden;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95);
-    }
-
-    .amoled-ring-svg {
-      position: absolute;
-      inset: 8px;
-      width: calc(100% - 16px);
-      height: calc(100% - 16px);
-      transform: rotate(-90deg);
-      pointer-events: none;
-    }
-
-    .amoled-ring-bg {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.09);
-      stroke-width: 8;
-    }
-
-    .amoled-ring-progress {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 8;
-      stroke-linecap: round;
-      stroke-dasharray: 691;
-      stroke-dashoffset: 170;
-      transition: stroke-dashoffset 0.6s var(--ease-out), stroke 0.4s ease;
-    }
-
-    /* UV Sterilization Sweep Animation */
-    .uv-wave {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(157, 78, 221, 0.45) 0%, rgba(0, 229, 255, 0.15) 55%, transparent 75%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .amoled-screen.uv-active .uv-wave {
-      opacity: 1;
-      animation: uvPulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes uvPulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.65; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-
-    .screen-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-      z-index: 2;
-    }
-
-    .screen-main-stat {
-      font-size: 2.65rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: #ffffff;
-      z-index: 2;
-      transition: transform 0.25s ease;
-    }
-
-    .screen-sub-stat {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-top: 0.45rem;
-      z-index: 2;
-    }
-
-    .screen-bars {
-      display: none;
-      align-items: flex-end;
-      gap: 6px;
-      height: 54px;
-      margin-top: 0.6rem;
-      z-index: 2;
-    }
-
-    .screen-bars.visible {
-      display: flex;
-    }
-
-    .screen-bar {
-      width: 10px;
-      border-radius: 4px;
-      background: var(--accent-cyan);
-      transition: height 0.4s ease;
-    }
-
-    .lid-caption {
-      margin-top: 1.35rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted-dark);
-      text-align: center;
-    }
-
-    /* ==========================================================================
-       8. FOUNDER STORY, ATHLETE PROOF & INFINITE MARQUEE
-       ========================================================================== */
-    .marquee-wrapper {
-      background: var(--accent);
-      color: #ffffff;
-      padding-block: 0.9rem;
-      overflow: hidden;
-      white-space: nowrap;
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      gap: 2.5rem;
-      animation: marqueeScroll 24s linear infinite;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .story-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
-    }
-
-    .founder-card {
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
-    }
-
-    .founder-quote {
-      font-size: 1.15rem;
-      line-height: 1.65;
-      color: var(--text-on-light);
-      margin-bottom: 1.5rem;
-    }
-
-    .founder-meta {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-light);
-    }
-
-    .avatar-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .athlete-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .athlete-card {
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 1.35rem;
-    }
-
-    .athlete-role {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-
-    /* ==========================================================================
-       9. STEP-BY-STEP PRODUCT CONFIGURATOR ('BUILD YOURS')
-       ========================================================================== */
-    .configurator-section {
-      background: #0c0e13;
-      color: var(--text-on-dark);
-      padding-block: 5.5rem;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .configurator-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .configurator-grid {
-        grid-template-columns: 1.25fr 0.75fr;
-      }
-    }
-
-    .config-step {
-      background: var(--bg-dark-card);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .step-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .variant-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .variant-option {
-      text-align: left;
-      padding: 1rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.03);
-      border: 2px solid var(--border-dark);
-      transition: all 0.2s ease;
-    }
-
-    .variant-option:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .variant-option.selected {
-      border-color: var(--accent);
-      background: rgba(255, 77, 28, 0.1);
-    }
-
-    .variant-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.6rem;
-    }
-
-    .variant-swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .stock-pill {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: var(--radius-full);
-    }
-
-    .stock-in {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-    }
-
-    .stock-low {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-    }
-
-    .qty-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-    }
-
-    .qty-stepper button {
-      width: 38px;
-      height: 38px;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .qty-stepper button:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .qty-stepper span {
-      min-width: 36px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    /* Step 2: Free Gift & Add-ons */
-    .gift-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .gift-option {
-      padding: 1rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.03);
-      border: 2px solid var(--border-dark);
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .gift-option.selected {
-      border-color: var(--accent-green);
-      background: rgba(16, 185, 129, 0.1);
-    }
-
-    .addon-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-dark);
-    }
-
-    .addon-item.selected {
-      border-color: var(--accent);
-      background: rgba(255, 77, 28, 0.08);
-    }
-
-    .addon-toggle {
-      padding: 0.45rem 0.9rem;
-      border-radius: var(--radius-full);
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .addon-item.selected .addon-toggle {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    /* Sticky Live Summary Card */
-    .summary-card {
-      position: sticky;
-      top: 92px;
-      background: var(--bg-dark-card);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.925rem;
-      padding-block: 0.55rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-top: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .savings-pill {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.3rem 0.7rem;
-      border-radius: var(--radius-full);
-      margin-bottom: 1rem;
-    }
-
-    .perks-list {
-      margin-top: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--text-muted-dark);
-    }
-
-    /* ==========================================================================
-       10. SPECIFICATIONS, WARRANTY & ACCORDION FAQ (LIGHT SECTION)
-       ========================================================================== */
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-
-    .spec-box {
-      background: var(--bg-light-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-    }
-
-    .spec-box h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 0.55rem;
-      font-size: 0.9rem;
-      border-bottom: 1px dashed var(--border-light);
-    }
-
-    .spec-row:last-child {
-      border-bottom: none;
-    }
-
-    .spec-key {
-      color: var(--text-muted-light);
-      font-weight: 500;
-    }
-
-    .spec-val {
-      font-weight: 700;
-      text-align: right;
-    }
-
-    /* Accordion FAQ */
-    .faq-list {
-      max-width: 820px;
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      background: var(--bg-light);
-      overflow: hidden;
-    }
-
-    .faq-question {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      text-align: left;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-on-light);
-    }
-
-    .faq-icon {
-      font-size: 1.25rem;
-      font-weight: 400;
-      transition: transform 0.25s ease;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s var(--ease-out);
-      padding-inline: 1.5rem;
-      color: var(--text-muted-light);
-      font-size: 0.95rem;
-    }
-
-    .faq-item.open .faq-answer {
-      max-height: 240px;
-      padding-bottom: 1.35rem;
-    }
-
-    /* ==========================================================================
-       11. FILTERABLE CUSTOMER REVIEWS (LIGHT SUBTLE SECTION)
-       ========================================================================== */
-    .reviews-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      padding: 1.25rem;
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .filter-select {
-      padding: 0.55rem 0.9rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-light);
-      background: var(--bg-light-subtle);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-on-light);
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .review-card {
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .review-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .verified-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-green);
-    }
-
-    .review-variant-tag {
-      display: inline-block;
-      margin-top: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: var(--radius-full);
-      background: var(--bg-light-subtle);
-      color: var(--text-muted-light);
-    }
-
-    /* ==========================================================================
-       12. MULTI-COLUMN FOOTER & SLIDE-OVER BAG DRAWER
-       ========================================================================== */
-    .footer {
-      background: #07080b;
-      color: var(--text-muted-dark);
-      padding-top: 4.5rem;
-      padding-bottom: 2.5rem;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 2.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .footer h4 {
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .footer ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      font-size: 0.875rem;
-    }
-
-    .footer ul a:hover {
-      color: #ffffff;
-    }
-
-    .footer-bottom {
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-dark);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.825rem;
-    }
-
-    /* Slide-over Bag Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .bag-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      max-width: 430px;
-      background: #11131a;
-      color: #ffffff;
-      border-left: 1px solid var(--border-dark);
-      z-index: 1001;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.32s var(--ease-out);
-    }
-
-    .bag-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border-dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .promo-progress-box {
-      padding: 1rem 1.5rem;
-      background: rgba(255, 77, 28, 0.08);
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .progress-bar-bg {
-      height: 8px;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-      margin-top: 0.5rem;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), #ff9e00);
-      width: 50%;
-      transition: width 0.35s ease;
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .cart-item-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-dark);
-    }
-
-    .drawer-footer {
-      padding: 1.25rem 1.5rem;
-      border-top: 1px solid var(--border-dark);
-      background: #0c0e13;
-    }
-
-    /* Toast Notification (replaces alert) */
-    .toast-notice {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(120%);
-      background: #10b981;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.85rem 1.5rem;
-      border-radius: var(--radius-full);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-      z-index: 1200;
-      transition: transform 0.3s var(--ease-out);
-    }
-
-    .toast-notice.show {
-      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
 
-  <!-- ========================================================================
-       1. STICKY GLASSMORPHIC TOP NAVBAR
-       ======================================================================== -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a href="#" class="brand-logo" aria-label="AEROX Home">
-        <span class="brand-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+  <!-- =====================================================================
+       1. STICKY GLASSMORPHIC HEADER
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+          <!-- Custom Aqua Fusion Mark -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            <circle cx="12" cy="14" r="3" class="fill-white/30" />
           </svg>
-        </span>
-        AEROX
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-lg sm:text-xl block leading-none">AQUA<span class="text-sky-400">FUSION</span></span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold">Smart Hydration Tech</span>
+        </div>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#hardware">Hardware</a>
-        <a href="#performance">Performance</a>
-        <a href="#features">Lid Display</a>
-        <a href="#story">Story</a>
-        <a href="#specs">Specs & FAQ</a>
-        <a href="#reviews">Reviews</a>
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#overview" class="hover:text-sky-400 transition-colors">Overview</a>
+        <a href="#feature-previewer" class="hover:text-sky-400 transition-colors">5-in-1 Tech</a>
+        <a href="#smart-led" onclick="selectPreviewFeature('led')" class="hover:text-sky-400 transition-colors">Smart LED</a>
+        <a href="#specs" class="hover:text-sky-400 transition-colors">Specs</a>
+        <a href="#purchase" class="hover:text-sky-400 transition-colors">Buy</a>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="bag-trigger" id="openBagBtn" aria-label="Open shopping bag">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
+      <!-- Header Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Cart Trigger Button -->
+        <button id="header-cart-btn" onclick="toggleCartDrawer()" aria-label="Open Cart" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          <span>Bag</span>
-          <span class="bag-count" id="navBagCount">1</span>
+          <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-sky-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
         </button>
-        <a href="#configurator" class="btn btn-primary nav-cta">Get Yours</a>
+
+        <!-- Primary Conversion CTA -->
+        <a href="#purchase" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm tracking-tight shadow-lg shadow-sky-500/25 transition-all active:scale-95">
+          <span>Buy Now</span>
+          <span class="hidden sm:inline text-slate-900/80 font-extrabold">— RM 200</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ======================================================================
-         2. HIGH-CONTRAST DARK HERO SECTION
-         ====================================================================== -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="social-proof-pill">
-            <span class="stars-inline">★★★★★</span>
-            <span>4.9/5 Rating</span>
-            <span style="opacity:0.4;">|</span>
-            <span>42,000+ Athletes Hydrated</span>
+  <!-- =====================================================================
+       2. DARK HARDWARE HERO SECTION
+  ====================================================================== -->
+  <section id="hero" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-obsidian hardware-grid overflow-hidden">
+    <!-- Ambient Radial Lighting -->
+    <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+          <!-- Hardware Release Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+            5-in-1 Modular Smart Shaker • Solar Powered
           </div>
 
-          <h1 class="hero-title">
-            Yes. That’s a Screen.<br />
-            <span>On a Bottle.</span>
+          <!-- Catchy Headline / Slogan -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+            One Bottle, <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500">
+              Endless Possibilities
+            </span>
           </h1>
 
-          <p class="hero-subtitle">
-            Meet <strong>AEROX One</strong>—the first app-free smart hydration vessel with a touch-reactive AMOLED lid display, automatic sip telemetry, and hospital-grade UV-C self-sterilization.
+          <!-- Energetic & Health-Conscious Tagline -->
+          <p class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <strong class="text-white font-semibold">Glow &amp; stay hydrated.</strong> Grab and go—no more hassle. Take it up a notch with portable 5-in-1 smart hydration engineered for athletes and gym enthusiasts.
           </p>
 
-          <div class="hero-cta-row">
-            <a href="#configurator" class="btn btn-primary">
-              Build Your AEROX — $89
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
+          <!-- Key Power Keyword Pills -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">⚡ Grab &amp; Go</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">✨ No More Hassle</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">☀️ Solar Battery</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-300">💡 LED Hydration Reminder</span>
+          </div>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+            <a href="#purchase" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-sky-500/25 transition-all flex items-center justify-center gap-2">
+              <span>Order Aqua Fusion — RM 200</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
-            <a href="#features" class="btn btn-secondary-dark">Explore Lid UI</a>
-          </div>
-
-          <div class="hero-trust-strip">
-            <div class="hero-trust-item">✓ Zero App Required</div>
-            <div class="hero-trust-item">✓ 30-Day Battery Life</div>
-            <div class="hero-trust-item">✓ 2-Year Hardware Warranty</div>
-          </div>
-        </div>
-
-        <!-- Interactive Product Visual Showcase -->
-        <div class="hero-showcase">
-          <div class="ambient-ring" id="heroAmbientRing"></div>
-          <div class="bottle-stage">
-            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted-dark); margin-bottom: 1rem;">
-              FINISH: <strong id="heroFinishLabel" style="color:#fff;">OBSIDIAN BLACK</strong>
-            </div>
-
-            <!-- Custom Hardware Vector Illustration -->
-            <svg id="heroBottleSvg" width="210" height="310" viewBox="0 0 220 330" style="margin-inline: auto; transition: filter 0.3s ease;">
-              <defs>
-                <linearGradient id="bottleBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#181b22" id="gradStop1" />
-                  <stop offset="45%" stop-color="#2f3542" id="gradStop2" />
-                  <stop offset="100%" stop-color="#111318" id="gradStop3" />
-                </linearGradient>
-                <linearGradient id="screenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff4d1c" />
-                  <stop offset="100%" stop-color="#ff9e00" />
-                </linearGradient>
-              </defs>
-              <!-- Smart Lid Cap -->
-              <rect x="64" y="16" width="92" height="44" rx="12" fill="#1e222b" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
-              <!-- Glowing AMOLED Top Ring Indicator -->
-              <rect x="74" y="24" width="72" height="10" rx="5" fill="url(#screenGlow)" />
-              <text x="110" y="51" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">78% • 4°C</text>
-              <!-- Neck Collar -->
-              <rect x="58" y="62" width="104" height="12" rx="4" fill="#0f1116" />
-              <!-- Insulated Stainless Steel Body -->
-              <rect x="46" y="74" width="128" height="236" rx="26" fill="url(#bottleBodyGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-              <!-- Vertical Brand Mark -->
-              <text x="110" y="205" fill="rgba(255,255,255,0.28)" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="6" text-anchor="middle" transform="rotate(-90 110 205)">AEROX</text>
-            </svg>
-
-            <div class="hero-color-switcher" aria-label="Preview bottle colors">
-              <button type="button" class="swatch-dot active" style="background:#1c1f26;" data-color="Obsidian Black" data-g1="#181b22" data-g2="#353b48" data-g3="#111318" aria-label="Obsidian Black"></button>
-              <button type="button" class="swatch-dot" style="background:#1d4ed8;" data-color="Cobalt Blue" data-g1="#172554" data-g2="#2563eb" data-g3="#1e3a8a" aria-label="Cobalt Blue"></button>
-              <button type="button" class="swatch-dot" style="background:#f472b6;" data-color="Blush Pink" data-g1="#831843" data-g2="#f472b6" data-g3="#9d174d" aria-label="Blush Pink"></button>
-              <button type="button" class="swatch-dot" style="background:#64748b;" data-color="Titanium Grey" data-g1="#334155" data-g2="#94a3b8" data-g3="#1e293b" aria-label="Titanium Grey"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="scroll-cue">SCROLL ↓ TO INSPECT HARDWARE</div>
-    </section>
-
-    <!-- ======================================================================
-         3A. CORE HARDWARE HIGHLIGHTS & MATERIAL CARDS (LIGHT SECTION)
-         ====================================================================== -->
-    <section id="hardware" class="section-light">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-light">Precision Hardware</span>
-          <h2 class="section-title">Engineered Like a Dive Watch. Built for Daily Impact.</h2>
-          <p class="section-desc">Every surface is purpose-selected to survive gym drops, trail dust, and thousands of thermal cycles without compromising sensor accuracy.</p>
-        </div>
-
-        <div class="materials-grid">
-          <article class="material-card">
-            <div class="material-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 7v5l3 3"></path>
+            <a href="#feature-previewer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-            </div>
-            <div class="material-tag">01 / Optical Display</div>
-            <h3>Corning® Gorilla® Glass</h3>
-            <p>Scratch-resistant 1.3" circular AMOLED touchscreen with 800-nit peak brightness for crisp readability in direct midday sun.</p>
-          </article>
+              <span>Explore 5-in-1 Features</span>
+            </a>
+          </div>
 
-          <article class="material-card">
-            <div class="material-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                <path d="M2 17l10 5 10-5"></path>
-                <path d="M2 12l10 5 10-5"></path>
+          <!-- Micro Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">5-in-1</div>
+              <div class="text-xs text-slate-400">Modular System</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-sky-400">0 Cables</div>
+              <div class="text-xs text-slate-400">Solar Powered</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">750 ml</div>
+              <div class="text-xs text-slate-400">Pro Capacity</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D-Style Hardware Showcase -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="relative w-full max-w-md mx-auto bg-gradient-to-b from-slate-900/90 to-obsidian border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <!-- Top Telemetry Bar -->
+            <div class="flex items-center justify-between text-xs text-slate-400 pb-4 border-b border-white/10">
+              <span class="flex items-center gap-1.5 font-mono text-sky-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                SOLAR_CELL: CHARGING
+              </span>
+              <span id="hero-hotspot-label" class="font-semibold text-white bg-white/10 px-2.5 py-0.5 rounded-md">
+                Tap Hotspots to Inspect
+              </span>
+            </div>
+
+            <!-- Interactive Hardware Bottle SVG Diagram -->
+            <div class="relative my-4 flex justify-center items-center h-[390px] sm:h-[430px] animate-float">
+              <!-- Blue Ambient Halo -->
+              <div class="absolute w-60 h-60 rounded-full bg-sky-500/20 blur-3xl"></div>
+
+              <svg viewBox="0 0 320 460" class="w-full h-full max-w-[290px] drop-shadow-[0_25px_35px_rgba(2,132,199,0.35)]" aria-label="Aqua Fusion Bottle Modular Hardware Diagram">
+                <defs>
+                  <linearGradient id="bottleBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.22" />
+                    <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.45" />
+                    <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#0284C7" stop-opacity="0.45" />
+                  </linearGradient>
+                  <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#0369A1" stop-opacity="0.9" />
+                  </linearGradient>
+                  <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1E293B" />
+                    <stop offset="100%" stop-color="#090D16" />
+                  </linearGradient>
+                  <linearGradient id="solarPanelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0C4A6E" />
+                    <stop offset="50%" stop-color="#0284C7" />
+                    <stop offset="100%" stop-color="#0C4A6E" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Carry Loop -->
+                <path d="M125 32 C125 10, 195 10, 195 32" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" />
+
+                <!-- 1. SOLAR BATTERY CAP -->
+                <g class="cursor-pointer" onclick="highlightHeroPart('solar')">
+                  <rect x="96" y="32" width="128" height="36" rx="10" fill="url(#capGrad)" stroke="#38BDF8" stroke-width="1.5" />
+                  <!-- Solar Photovoltaic Cells -->
+                  <rect x="108" y="38" width="104" height="12" rx="4" fill="url(#solarPanelGrad)" />
+                  <line x1="134" y1="38" x2="134" y2="50" stroke="#7DD3FC" stroke-width="1" stroke-opacity="0.6" />
+                  <line x1="160" y1="38" x2="160" y2="50" stroke="#7DD3FC" stroke-width="1" stroke-opacity="0.6" />
+                  <line x1="186" y1="38" x2="186" y2="50" stroke="#7DD3FC" stroke-width="1" stroke-opacity="0.6" />
+                </g>
+
+                <!-- 2. SMART LED HYDRATION RING -->
+                <g class="cursor-pointer" onclick="highlightHeroPart('led')">
+                  <rect x="92" y="70" width="136" height="14" rx="7" fill="#0EA5E9" class="animate-pulse-glow" />
+                  <rect x="96" y="74" width="128" height="6" rx="3" fill="#E0F2FE" />
+                </g>
+
+                <!-- 3. MAIN TRITAN VESSEL + SHAKER + REMOVABLE FRUIT INFUSER -->
+                <g class="cursor-pointer" onclick="highlightHeroPart('infuser')">
+                  <!-- Outer Bottle Wall -->
+                  <rect x="86" y="86" width="148" height="245" rx="22" fill="url(#bottleBodyGrad)" stroke="#BAE6FD" stroke-width="2" />
+                  
+                  <!-- Liquid Fill Level -->
+                  <path d="M90 155 Q125 147 160 155 T230 155 L230 312 Q230 327 215 327 L105 327 Q90 327 90 312 Z" fill="url(#waterGrad)" />
+
+                  <!-- Removable Center Fruit Infuser Core -->
+                  <rect x="134" y="102" width="52" height="190" rx="14" fill="#FFFFFF" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <!-- Citrus & Berry Slices inside Infuser -->
+                  <circle cx="160" cy="145" r="15" fill="#FBBF24" fill-opacity="0.85" stroke="#FEF3C7" stroke-width="2" />
+                  <circle cx="154" cy="185" r="11" fill="#38BDF8" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="1.5" />
+                  <circle cx="166" cy="220" r="14" fill="#FB7185" fill-opacity="0.85" stroke="#FFE4E6" stroke-width="1.5" />
+                  <circle cx="156" cy="255" r="12" fill="#34D399" fill-opacity="0.85" stroke="#ECFDF5" stroke-width="1.5" />
+
+                  <!-- Hydration Measurement Tick Marks -->
+                  <g stroke="#E0F2FE" stroke-width="1.5" stroke-opacity="0.75">
+                    <line x1="96" y1="140" x2="112" y2="140" />
+                    <line x1="96" y1="180" x2="108" y2="180" />
+                    <line x1="96" y1="220" x2="112" y2="220" />
+                    <line x1="96" y1="260" x2="108" y2="260" />
+                    <line x1="96" y1="300" x2="112" y2="300" />
+                  </g>
+                  <text x="116" y="143" fill="#E0F2FE" font-size="9" font-family="Inter" font-weight="600">750ml</text>
+                  <text x="116" y="223" fill="#E0F2FE" font-size="9" font-family="Inter" font-weight="600">500ml</text>
+                  <text x="116" y="303" fill="#E0F2FE" font-size="9" font-family="Inter" font-weight="600">250ml</text>
+                </g>
+
+                <!-- 4. DETACHABLE NUTRITION STORAGE COMPARTMENT -->
+                <g class="cursor-pointer" onclick="highlightHeroPart('storage')">
+                  <!-- Twist-Lock Collar -->
+                  <rect x="88" y="335" width="144" height="12" rx="4" fill="#0284C7" />
+                  <!-- Bottom Supplement Pod -->
+                  <path d="M90 349 L230 349 L224 415 Q222 430 206 430 L114 430 Q98 430 96 415 Z" fill="#F8FAFC" stroke="#38BDF8" stroke-width="2" />
+                  <!-- Protein / Supplement Powder Window -->
+                  <rect x="112" y="366" width="96" height="44" rx="10" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="1.2" />
+                  <text x="160" y="386" text-anchor="middle" fill="#0369A1" font-size="10" font-family="Inter" font-weight="800">WHEY / VITAMINS</text>
+                  <text x="160" y="400" text-anchor="middle" fill="#0284C7" font-size="8.5" font-family="Inter" font-weight="600">TWIST-OFF POD</text>
+                </g>
               </svg>
+
+              <!-- Interactive Hotspot Buttons Overlaid -->
+              <button onclick="highlightHeroPart('solar')" class="hotspot-dot absolute top-6 right-8 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Solar Battery Cap">1</button>
+              <button onclick="highlightHeroPart('led')" class="hotspot-dot absolute top-16 left-6 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Smart LED Hydration Ring">2</button>
+              <button onclick="highlightHeroPart('infuser')" class="hotspot-dot absolute top-1/2 right-5 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Removable Fruit Infuser & Shaker">3</button>
+              <button onclick="highlightHeroPart('storage')" class="hotspot-dot absolute bottom-8 left-8 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Detachable Nutrition Storage">4</button>
             </div>
-            <div class="material-tag">02 / Smart Cap Chassis</div>
-            <h3>Aerospace Polymer Lid</h3>
-            <p>BPA-free, high-density composite housing sealed to IPX7 standards with an integrated Time-of-Flight laser intake sensor.</p>
-          </article>
 
-          <article class="material-card">
-            <div class="material-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
-              </svg>
+            <!-- Dynamic Hero Hotspot Readout Box -->
+            <div id="hero-hotspot-info" class="bg-white/5 border border-white/10 rounded-2xl p-4 text-left transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span id="hero-part-title" class="text-sm font-bold text-sky-400">5-in-1 Modular Architecture</span>
+                <span id="hero-part-tag" class="text-[11px] font-mono text-slate-400">ALL-IN-ONE SYSTEM</span>
+              </div>
+              <p id="hero-part-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Click any numbered hardware node above to inspect the Solar Battery Cap, Smart LED Ring, Removable Fruit Infuser, or Detachable Nutrition Storage.
+              </p>
             </div>
-            <div class="material-tag">03 / Thermal Vessel</div>
-            <h3>304 Stainless Steel</h3>
-            <p>Double-wall copper-lined vacuum insulation locks ice-cold temperatures for 24 hours with zero exterior condensation.</p>
-          </article>
-
-          <article class="material-card">
-            <div class="material-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="7" width="16" height="10" rx="2"></rect>
-                <line x1="22" y1="11" x2="22" y2="13"></line>
-              </svg>
-            </div>
-            <div class="material-tag">04 / Endurance Power</div>
-            <h3>30-Day Li-Po Battery</h3>
-            <p>Ultra-low-power microcontroller delivers a full month of active tracking per charge via magnetic snap-on USB-C dock.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         3B. PROBLEM-TO-SOLUTION PERFORMANCE NARRATIVE (DARK CONTRAST BAND)
-         ====================================================================== -->
-    <section id="performance" class="section-dark narrative-band">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-dark">The Performance Gap</span>
-          <h2 class="section-title">Just 2% Dehydration Tanks Your Output Before You Feel Thirsty.</h2>
-          <p class="section-desc">By the time thirst signals fire, cognitive focus and neuromuscular power have already dropped. Guessing how much you drank isn't a strategy.</p>
-        </div>
-
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-value">-18%</div>
-            <div class="metric-label">Reaction Time</div>
-            <p class="metric-detail">Slower visual-motor response during high-intensity intervals and late-game plays.</p>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">-24%</div>
-            <div class="metric-label">Sustained Focus</div>
-            <p class="metric-detail">Measurable decline in working memory, decision speed, and tactical concentration.</p>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">-15%</div>
-            <div class="metric-label">Aerobic Endurance</div>
-            <p class="metric-detail">Elevated core heart rate and premature lactate accumulation under thermal load.</p>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">-12%</div>
-            <div class="metric-label">Peak Power Output</div>
-            <p class="metric-detail">Reduced muscular torque and explosive sprint repeatability across sets.</p>
           </div>
         </div>
 
-        <div class="narrative-callout">
-          <div>
-            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); font-weight:700; margin-bottom:0.35rem;">THE SOLUTION: MEET AEROX</div>
-            <h3 style="font-size:1.45rem; font-weight:800;">Real-Time Hydration Intelligence Right on Your Lid.</h3>
-            <p style="color:var(--text-muted-dark); font-size:0.95rem; margin-top:0.25rem;">No phone pairing. No manual logging. Glance down and know your exact deficit in 0.2 seconds.</p>
-          </div>
-          <a href="#features" class="btn btn-primary" style="flex-shrink:0;">Test the Interactive Lid</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         3C. INTERACTIVE FEATURE & DEVICE SCREEN PREVIEWER ('WHY AEROX')
-         ====================================================================== -->
-    <section id="features" class="section-dark">
-      <div class="container">
-        <div class="section-header center">
-          <span class="eyebrow eyebrow-dark">Interactive Lid Simulator</span>
-          <h2 class="section-title">Six Instruments. One Glance.</h2>
-          <p class="section-desc">Tap any capability below to preview how the circular AMOLED lid responds in real time.</p>
-        </div>
-
-        <div class="previewer-layout">
-          <!-- 6 Interactive Feature Selector Buttons -->
-          <div class="feature-tabs" id="featureTabs">
-            <button type="button" class="feature-tab-btn active" data-feature="sip">
-              <span class="tab-icon-wrap">💧</span>
-              <div>
-                <div class="tab-title">Tracks every sip</div>
-                <div class="tab-desc">Laser optical sensor measures exact milliliter intake automatically.</div>
-              </div>
-            </button>
-
-            <button type="button" class="feature-tab-btn" data-feature="goal">
-              <span class="tab-icon-wrap">🎯</span>
-              <div>
-                <div class="tab-title">Sets your daily goal</div>
-                <div class="tab-desc">Calibrates personalized targets based on weight and training intensity.</div>
-              </div>
-            </button>
-
-            <button type="button" class="feature-tab-btn" data-feature="remind">
-              <span class="tab-icon-wrap">⚡</span>
-              <div>
-                <div class="tab-title">Reminds you to drink</div>
-                <div class="tab-desc">Subtle 360° halo pulse alerts you when you fall behind pace.</div>
-              </div>
-            </button>
-
-            <button type="button" class="feature-tab-btn" data-feature="weekly">
-              <span class="tab-icon-wrap">📊</span>
-              <div>
-                <div class="tab-title">Weekly stats</div>
-                <div class="tab-desc">7-day consistency streaks stored directly on-device without an app.</div>
-              </div>
-            </button>
-
-            <button type="button" class="feature-tab-btn" data-feature="temp">
-              <span class="tab-icon-wrap">❄️</span>
-              <div>
-                <div class="tab-title">Shows the temperature</div>
-                <div class="tab-desc">Internal thermal probe displays exact liquid temperature in °C or °F.</div>
-              </div>
-            </button>
-
-            <button type="button" class="feature-tab-btn" data-feature="uv">
-              <span class="tab-icon-wrap">✨</span>
-              <div>
-                <div class="tab-title">UV-C cleans itself</div>
-                <div class="tab-desc">275nm UV-C LED neutralizes 99.9% of odor-causing bio-film in 60s.</div>
-              </div>
-            </button>
-          </div>
-
-          <!-- Circular AMOLED Screen Hardware Mockup -->
-          <div class="lid-stage">
-            <div class="lid-bezel">
-              <div class="amoled-screen" id="amoledScreen">
-                <div class="uv-wave"></div>
-                <svg class="amoled-ring-svg" viewBox="0 0 240 240">
-                  <circle class="amoled-ring-bg" cx="120" cy="120" r="110"></circle>
-                  <circle class="amoled-ring-progress" id="amoledRingProgress" cx="120" cy="120" r="110"></circle>
-                </svg>
-
-                <div class="screen-kicker" id="screenKicker">LAST SIP DETECTED</div>
-                <div class="screen-main-stat" id="screenMainStat">+180 mL</div>
-                <div class="screen-sub-stat" id="screenSubStat">2,150 / 2,750 mL Today</div>
-
-                <!-- Optional 7-day bar chart for Weekly Stats mode -->
-                <div class="screen-bars" id="screenBars">
-                  <span class="screen-bar" style="height: 65%;"></span>
-                  <span class="screen-bar" style="height: 85%;"></span>
-                  <span class="screen-bar" style="height: 100%;"></span>
-                  <span class="screen-bar" style="height: 75%;"></span>
-                  <span class="screen-bar" style="height: 95%;"></span>
-                  <span class="screen-bar" style="height: 90%;"></span>
-                  <span class="screen-bar" style="height: 100%; background: var(--accent);"></span>
-                </div>
-              </div>
-            </div>
-            <p class="lid-caption" id="lidCaption">LIVE TELEMETRY: Optical ToF sensor updates within 1.5s of closing the lid.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         3D. FOUNDER STORY, ATHLETE TESTIMONIALS & INFINITE MARQUEE
-         ====================================================================== -->
-    <div class="marquee-wrapper" aria-hidden="true">
-      <div class="marquee-track">
-        <span>DRINK MORE ◆ SEE IT ◆ TRACK IT ◆ STAY COLD ◆ ZERO APP REQUIRED ◆ UV-C SELF CLEANING ◆</span>
-        <span>DRINK MORE ◆ SEE IT ◆ TRACK IT ◆ STAY COLD ◆ ZERO APP REQUIRED ◆ UV-C SELF CLEANING ◆</span>
       </div>
     </div>
+  </section>
 
-    <section id="story" class="section-light-subtle">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-light">Origin & Proof</span>
-          <h2 class="section-title">Built Because We Were Tired of Smart Bottles That Needed a Phone.</h2>
-        </div>
-
-        <div class="story-grid">
-          <div class="founder-card">
-            <p class="founder-quote">
-              “During two-a-day track sessions, I realized nobody pulls out their phone mid-workout to log water in an app. Every ‘smart’ bottle on the market died in three days or lost Bluetooth connection. We spent 18 months prototyping a standalone optical lid that puts crisp, zero-friction telemetry right where your eyes already look.”
-            </p>
-            <div class="founder-meta">
-              <div class="avatar-circle">MK</div>
-              <div>
-                <div style="font-weight:800; font-size:1rem;">Marcus Vance & Elena Cho</div>
-                <div style="font-size:0.85rem; color:var(--text-muted-light);">Co-Founders & Hardware Engineers, AEROX Labs</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="athlete-stack">
-            <article class="athlete-card">
-              <div class="athlete-role">Pro Triathlete • Ironman Finisher</div>
-              <p style="font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">“The pacing ring completely eliminated my late-run cramping. I know my exact intake by mile 10 without touching my phone.”</p>
-              <div style="font-size:0.82rem; color:var(--text-muted-light);">— Jordan Reyes</div>
-            </article>
-
-            <article class="athlete-card">
-              <div class="athlete-role">Strength & Conditioning Coach</div>
-              <p style="font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">“Our entire D1 roster uses AEROX on the turf. The UV-C cycle keeps bottles fresh even after electrolyte mixes.”</p>
-              <div style="font-size:0.82rem; color:var(--text-muted-light);">— Coach Devon Brooks</div>
-            </article>
-          </div>
-        </div>
+  <!-- =====================================================================
+       3. PROBLEM VS. SOLUTION STRIP (LIGHT SECTION)
+  ====================================================================== -->
+  <section id="overview" class="py-20 lg:py-28 bg-white text-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-600 block mb-3">Why Athletes Switch</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950">
+          Ditch the Gym Bag Clutter. <br class="hidden sm:inline" />
+          <span class="text-sky-600">Grab and Go.</span>
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600">
+          Carrying separate shakers, pill organizers, fruit infusers, and charging cables slows down your routine. Aqua Fusion consolidates everything into one sleek blue-and-white vessel.
+        </p>
       </div>
-    </section>
 
-    <!-- ======================================================================
-         4. STEP-BY-STEP PRODUCT CONFIGURATOR ('BUILD YOURS')
-         ====================================================================== -->
-    <section id="configurator" class="configurator-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-dark">Direct Launch Offer</span>
-          <h2 class="section-title">Build Your AEROX</h2>
-          <p class="section-desc">Configure your finish, claim your complimentary launch gift, and lock in free express shipping.</p>
-        </div>
-
-        <div class="configurator-grid">
+      <!-- Contrast Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Left Card: The Old Hassle -->
+        <div class="rounded-3xl bg-slate-100 border border-slate-200 p-8 sm:p-10 flex flex-col justify-between">
           <div>
-            <!-- STEP 1: Choose Finish & Quantity -->
-            <div class="config-step">
-              <div class="step-header">
-                <span class="step-badge">1</span>
-                <h3 style="font-size:1.2rem; font-weight:800;">Choose Your Finish (24 oz / 710 mL)</h3>
-              </div>
-
-              <div class="variant-grid" id="variantGrid">
-                <button type="button" class="variant-option selected" data-variant="Obsidian Black" data-price="89" data-swatch="#1c1f26">
-                  <div class="variant-top">
-                    <span class="variant-swatch" style="background:#1c1f26;"></span>
-                    <span class="stock-pill stock-in">In Stock</span>
-                  </div>
-                  <div style="font-weight:700;">Obsidian Black</div>
-                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Matte Powder Coat • $89</div>
-                </button>
-
-                <button type="button" class="variant-option" data-variant="Cobalt Blue" data-price="89" data-swatch="#2563eb">
-                  <div class="variant-top">
-                    <span class="variant-swatch" style="background:#2563eb;"></span>
-                    <span class="stock-pill stock-in">In Stock</span>
-                  </div>
-                  <div style="font-weight:700;">Cobalt Blue</div>
-                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Anodized Satin • $89</div>
-                </button>
-
-                <button type="button" class="variant-option" data-variant="Blush Pink" data-price="89" data-swatch="#f472b6">
-                  <div class="variant-top">
-                    <span class="variant-swatch" style="background:#f472b6;"></span>
-                    <span class="stock-pill stock-low">Low Stock</span>
-                  </div>
-                  <div style="font-weight:700;">Blush Pink</div>
-                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Soft-Touch Matte • $89</div>
-                </button>
-
-                <button type="button" class="variant-option" data-variant="Titanium Grey" data-price="89" data-swatch="#94a3b8">
-                  <div class="variant-top">
-                    <span class="variant-swatch" style="background:#94a3b8;"></span>
-                    <span class="stock-pill stock-in">In Stock</span>
-                  </div>
-                  <div style="font-weight:700;">Titanium Grey</div>
-                  <div style="font-size:0.82rem; color:var(--text-muted-dark);">Brushed Raw Steel • $89</div>
-                </button>
-              </div>
-
-              <div class="qty-row">
-                <div>
-                  <div style="font-weight:700;">Quantity</div>
-                  <div style="font-size:0.82rem; color:var(--accent-green);">Buy 2+ to unlock 15% Bundle Discount</div>
-                </div>
-                <div class="qty-stepper">
-                  <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
-                  <span id="qtyValue">1</span>
-                  <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
-                </div>
-              </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider mb-6">
+              ✕ Traditional Gym Setup
             </div>
-
-            <!-- STEP 2: Complimentary Gift & Optional Add-Ons -->
-            <div class="config-step">
-              <div class="step-header">
-                <span class="step-badge">2</span>
-                <h3 style="font-size:1.2rem; font-weight:800;">Select Free Launch Gift & Add-Ons</h3>
-              </div>
-
-              <div style="font-size:0.85rem; color:var(--text-muted-dark); margin-bottom:0.75rem;">
-                Included FREE with your order ($24 value):
-              </div>
-              <div class="gift-grid" id="giftGrid">
-                <button type="button" class="gift-option selected" data-gift="Magnetic Travel Charger">
-                  <div style="font-weight:700; font-size:0.95rem;">Magnetic Snap Charger</div>
-                  <div style="font-size:0.8rem; color:#34d399; font-weight:700;">FREE ($24 Value)</div>
-                </button>
-                <button type="button" class="gift-option" data-gift="Insulated Gym Tumbler Lid">
-                  <div style="font-weight:700; font-size:0.95rem;">Sport Chug Spout Cap</div>
-                  <div style="font-size:0.8rem; color:#34d399; font-weight:700;">FREE ($22 Value)</div>
-                </button>
-              </div>
-
-              <div style="font-size:0.85rem; color:var(--text-muted-dark); margin-bottom:0.75rem;">
-                Optional Performance Upgrades:
-              </div>
-              <div class="addon-list" id="addonList">
-                <div class="addon-item" data-addon-id="dock" data-addon-name="Wireless Charging Dock" data-addon-price="29">
-                  <div>
-                    <div style="font-weight:700;">Weighted Desk Charging Dock</div>
-                    <div style="font-size:0.82rem; color:var(--text-muted-dark);">Drop-in magnetic charging pedestal • +$29</div>
-                  </div>
-                  <button type="button" class="addon-toggle">+ Add</button>
-                </div>
-
-                <div class="addon-item" data-addon-id="sleeve" data-addon-name="Armored Silicone Sleeve" data-addon-price="19">
-                  <div>
-                    <div style="font-weight:700;">Impact Silicone Boot & Grip Sleeve</div>
-                    <div style="font-size:0.82rem; color:var(--text-muted-dark);">Extra drop protection for gym floors • +$19</div>
-                  </div>
-                  <button type="button" class="addon-toggle">+ Add</button>
-                </div>
-              </div>
-            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-4">Multiple Bulky Containers</h3>
+            <ul class="space-y-4 text-slate-600">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-rose-200/70 text-rose-700 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                <span><strong>3–4 Separate Items:</strong> Water bottle, protein shaker, fruit infuser jug, and loose supplement zip-bags crowding your bag.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-rose-200/70 text-rose-700 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                <span><strong>Forgotten Hydration:</strong> Easy to lose track of daily water intake during intense workouts or busy workdays.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-rose-200/70 text-rose-700 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                <span><strong>Dead Smart Gadgets:</strong> Conventional smart bottles die when you forget proprietary USB charging cables.</span>
+              </li>
+            </ul>
           </div>
-
-          <!-- Live Summary Card -->
-          <aside class="summary-card" aria-label="Order Summary">
-            <div class="savings-pill" id="summarySavingsBadge">You Save $24.00 (Free Launch Gift)</div>
-            <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.75rem;">Your Build Summary</h3>
-
-            <div class="summary-line">
-              <span id="summaryMainLabel">AEROX One — Obsidian Black (×1)</span>
-              <strong id="summaryMainPrice">$89.00</strong>
-            </div>
-            <div class="summary-line">
-              <span id="summaryGiftLabel">Gift: Magnetic Travel Charger</span>
-              <strong style="color:#34d399;">FREE</strong>
-            </div>
-            <div id="summaryAddonsContainer"></div>
-            <div class="summary-line" id="summaryDiscountRow" style="display:none; color:#34d399;">
-              <span>Multi-Bottle Bundle (15% Off)</span>
-              <strong id="summaryDiscountAmount">-$0.00</strong>
-            </div>
-            <div class="summary-line">
-              <span>Express Tracked Shipping</span>
-              <strong style="color:#34d399;">FREE</strong>
-            </div>
-
-            <div class="summary-total">
-              <span style="font-weight:700; color:var(--text-muted-dark);">Total Due</span>
-              <span style="font-size:2rem; font-weight:900; letter-spacing:-0.03em;" id="summaryTotalPrice">$89.00</span>
-            </div>
-
-            <button type="button" class="btn btn-primary" id="addToBagBtn" style="width:100%; font-size:1rem;">
-              Add Build to Bag
-            </button>
-
-            <div class="perks-list">
-              <div>🛡️ 2-Year Full Replacement Warranty included</div>
-              <div>🚚 Ships within 24 hours from local fulfillment</div>
-              <div>↩️ 30-Day risk-free trial & easy returns</div>
-            </div>
-          </aside>
+          <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between text-sm text-slate-500">
+            <span>Bag Space Used: <strong class="text-slate-800">High &amp; Cluttered</strong></span>
+            <span>Daily Convenience: <strong class="text-rose-600">Low</strong></span>
+          </div>
         </div>
+
+        <!-- Right Card: The Aqua Fusion Solution -->
+        <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white border border-sky-500/30 p-8 sm:p-10 shadow-2xl shadow-sky-900/15 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-6">
+              ✓ The Aqua Fusion Standard
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-4">Multifunctional 5-in-1 Smart Bottle</h3>
+            <ul class="space-y-4 text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center shrink-0 text-xs font-black mt-0.5">✓</span>
+                <span><strong>Space-Saving 5-in-1 Design:</strong> Combines shaker, removable fruit infuser, twist-off nutrition pod, hydration tracker, and insulated bottle.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center shrink-0 text-xs font-black mt-0.5">✓</span>
+                <span><strong>LED Hydration Reminder:</strong> Visual 360° blue glow pulses gently on schedule so you hit your daily hydration goals effortlessly.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center shrink-0 text-xs font-black mt-0.5">✓</span>
+                <span><strong>Solar Battery Powered:</strong> Integrated top solar array harvests gym and outdoor light—zero charging cables, ever.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-sm">
+            <span class="text-slate-300">Bag Space Saved: <strong class="text-sky-400">Up to 65%</strong></span>
+            <a href="#purchase" class="font-bold text-sky-400 hover:text-sky-300 underline underline-offset-4">Upgrade for RM 200 →</a>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ======================================================================
-         3E. TECHNICAL SPECIFICATIONS, WARRANTY & ACCORDION FAQ (LIGHT SECTION)
-         ====================================================================== -->
-    <section id="specs" class="section-light">
-      <div class="container">
-        <div class="section-header center">
-          <span class="eyebrow eyebrow-light">Technical Sheet</span>
-          <h2 class="section-title">Specifications & Warranty</h2>
-        </div>
-
-        <div class="specs-grid">
-          <div class="spec-box">
-            <h3>Dimensions & Vessel</h3>
-            <div class="spec-row"><span class="spec-key">Capacity</span><span class="spec-val">24 oz / 710 mL</span></div>
-            <div class="spec-row"><span class="spec-key">Height × Diameter</span><span class="spec-val">268 mm × 76 mm</span></div>
-            <div class="spec-row"><span class="spec-key">Empty Weight</span><span class="spec-val">410 g (14.4 oz)</span></div>
-            <div class="spec-row"><span class="spec-key">Cupholder Fit</span><span class="spec-val">Yes (Standard 3" base)</span></div>
-            <div class="spec-row"><span class="spec-key">Thermal Rating</span><span class="spec-val">24h Cold / 12h Hot</span></div>
-          </div>
-
-          <div class="spec-box">
-            <h3>Smart Lid Electronics</h3>
-            <div class="spec-row"><span class="spec-key">Display</span><span class="spec-val">1.3" Circular AMOLED</span></div>
-            <div class="spec-row"><span class="spec-key">Sensors</span><span class="spec-val">Optical ToF + NTC Thermal</span></div>
-            <div class="spec-row"><span class="spec-key">Sterilization</span><span class="spec-val">275nm UV-C LED (60s)</span></div>
-            <div class="spec-row"><span class="spec-key">Battery Runtime</span><span class="spec-val">Up to 30 Days</span></div>
-            <div class="spec-row"><span class="spec-key">Water Rating</span><span class="spec-val">IPX7 Submersible Lid</span></div>
-          </div>
-
-          <div class="spec-box">
-            <h3>In The Box & Coverage</h3>
-            <div class="spec-row"><span class="spec-key">Included Hardware</span><span class="spec-val">Vessel + Smart Lid</span></div>
-            <div class="spec-row"><span class="spec-key">Charging Cable</span><span class="spec-val">Magnetic USB-C Snap</span></div>
-            <div class="spec-row"><span class="spec-key">Care Instructions</span><span class="spec-val">Hand-wash lid / Dishwasher bottle</span></div>
-            <div class="spec-row"><span class="spec-key">Warranty</span><span class="spec-val">2-Year Electronics Coverage</span></div>
-            <div class="spec-row"><span class="spec-key">Returns</span><span class="spec-val">30-Day Money-Back Guarantee</span></div>
-          </div>
-        </div>
-
-        <!-- Interactive Accordion FAQ -->
-        <div class="section-header center" style="margin-bottom:2rem;">
-          <h3 style="font-size:1.85rem; font-weight:900;">Frequently Asked Questions</h3>
-        </div>
-
-        <div class="faq-list" id="faqList">
-          <div class="faq-item open">
-            <button type="button" class="faq-question">
-              <span>Do I need to download a smartphone app to use AEROX?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              No. AEROX is 100% standalone. You set your weight, activity level, and preferred units directly on the circular touchscreen lid in 15 seconds. All daily tracking, reminders, and 7-day history live on the lid.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>How does the bottle measure how much water I drink?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              An eye-safe Time-of-Flight (ToF) laser sensor inside the underside of the lid measures the exact distance to the water surface whenever the bottle rests upright for 1.5 seconds, calculating volume change down to ±5 mL.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Can I wash the smart lid under running water?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              Yes! The smart lid is IPX7 waterproof and safe to rinse and hand-wash with warm soapy water. Simply avoid placing the electronic lid in high-heat dishwasher dry cycles (the stainless steel bottle body is top-rack dishwasher safe).
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Is the UV-C sterilization safe to use with electrolyte powders?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              Yes. The 275nm UV-C LED activates only when the lid is screwed onto the bottle and breaks down odor-causing bacteria on both the inner walls and water. For best optical accuracy, rinse residue after thick electrolyte mixes.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5. FILTERABLE CUSTOMER REVIEWS SECTION
-         ====================================================================== -->
-    <section id="reviews" class="section-light-subtle">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-light">Verified Buyers</span>
-          <h2 class="section-title">Rated 4.9★ Across 1,420+ Reviews</h2>
-        </div>
-
-        <div class="reviews-controls">
-          <div class="filter-group">
-            <label for="filterRating" style="font-size:0.85rem; font-weight:700;">Rating:</label>
-            <select id="filterRating" class="filter-select">
-              <option value="all">All Stars</option>
-              <option value="5">5 Stars Only</option>
-              <option value="4">4 Stars & Up</option>
-            </select>
-
-            <label for="filterColor" style="font-size:0.85rem; font-weight:700; margin-left:0.5rem;">Finish:</label>
-            <select id="filterColor" class="filter-select">
-              <option value="all">All Colors</option>
-              <option value="Obsidian Black">Obsidian Black</option>
-              <option value="Cobalt Blue">Cobalt Blue</option>
-              <option value="Blush Pink">Blush Pink</option>
-              <option value="Titanium Grey">Titanium Grey</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <label for="sortReviews" style="font-size:0.85rem; font-weight:700;">Sort by:</label>
-            <select id="sortReviews" class="filter-select">
-              <option value="recent">Most Recent</option>
-              <option value="highest">Highest Rating</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="reviews-grid" id="reviewsGrid"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       MULTI-COLUMN FOOTER
-       ======================================================================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
+  <!-- =====================================================================
+       4. INTERACTIVE FEATURE PREVIEWER (DARK SECTION — BLAZE WEARABLES STYLE)
+  ====================================================================== -->
+  <section id="feature-previewer" class="py-20 lg:py-28 bg-obsidian text-white hardware-grid border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
-          <a href="#" class="brand-logo" style="margin-bottom:0.85rem;">
-            <span class="brand-mark">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-              </svg>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-400 block mb-2">Interactive Hardware Explorer</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+            Engineered for Peak <span class="text-sky-400">Performance</span>
+          </h2>
+        </div>
+        <p class="text-slate-400 max-w-md text-sm sm:text-base">
+          Select each core innovation below to inspect the hardware engineering and test the live LED hydration reminder.
+        </p>
+      </div>
+
+      <!-- Interactive Feature Tabs + Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left Navigation Tabs (4 Core Innovations) -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          
+          <!-- Tab 1: Multifunctional 5-in-1 Design -->
+          <button id="tab-btn-5in1" onclick="selectPreviewFeature('5in1')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-sky-500/15 border-sky-400 shadow-lg shadow-sky-500/10">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">01 / MODULAR ARCHITECTURE</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">Core USP</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Multifunctional 5-in-1 Design</h3>
+            <p class="text-sm text-slate-300 mt-1">
+              Shaker, fruit infuser, supplement pod, hydration tracker, and sleek vessel unified in one grab-and-go body.
+            </p>
+          </button>
+
+          <!-- Tab 2: LED Hydration Reminder -->
+          <button id="tab-btn-led" onclick="selectPreviewFeature('led')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">02 / SMART TELEMETRY</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300 font-semibold">Interactive Demo</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">LED Hydration Reminder</h3>
+            <p class="text-sm text-slate-400 mt-1">
+              360° high-visibility ocean-blue LED halo pulses to remind you to sip on schedule. Glow &amp; stay hydrated.
+            </p>
+          </button>
+
+          <!-- Tab 3: Solar Battery Powered -->
+          <button id="tab-btn-solar" onclick="selectPreviewFeature('solar')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">03 / ZERO-CABLE POWER</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Unique Feature</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Solar Battery Powered</h3>
+            <p class="text-sm text-slate-400 mt-1">
+              High-efficiency monocrystalline solar cap harvests indoor gym lighting and sunlight for nonstop power.
+            </p>
+          </button>
+
+          <!-- Tab 4: Detachable Nutrition Storage & Removable Fruit Infuser -->
+          <button id="tab-btn-storage" onclick="selectPreviewFeature('storage')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">04 / DUAL-CHAMBER PODS</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300 font-semibold">Exploded View</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Detachable Nutrition &amp; Fruit Infuser</h3>
+            <p class="text-sm text-slate-400 mt-1">
+              Twist-off bottom protein/vitamin storage pod plus a center removable fruit infuser basket for fresh flavor.
+            </p>
+          </button>
+
+        </div>
+
+        <!-- Right Interactive Visual Preview Stage -->
+        <div id="smart-led" class="lg:col-span-7 bg-gradient-to-b from-slate-900 to-slate-950 border border-white/15 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl">
+          
+          <!-- Stage Header Telemetry -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              <span id="stage-telemetry-code" class="font-mono text-xs text-sky-300 uppercase tracking-wider">MODE: 5-IN-1 SYSTEM OVERVIEW</span>
+            </div>
+            <span id="stage-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              Space-Saving Architecture
             </span>
-            AEROX
-          </a>
-          <p style="font-size:0.875rem; max-width:260px;">
-            Precision athletic hydration hardware engineered for zero-distraction daily performance.
+          </div>
+
+          <!-- Dynamic Visual Canvas Area -->
+          <div id="preview-visual-stage" class="my-6 min-h-[290px] sm:min-h-[330px] flex flex-col items-center justify-center relative rounded-2xl bg-obsidian/70 border border-white/5 p-6">
+            <!-- Populated dynamically via JS on load and tab click -->
+          </div>
+
+          <!-- Stage Bottom Technical Readout & Interactive Controls -->
+          <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h4 id="stage-title" class="text-lg sm:text-xl font-extrabold text-white">5 Functions. 1 Sleek Footprint.</h4>
+                <p id="stage-description" class="text-sm text-slate-300 mt-1 leading-relaxed">
+                  Eliminates carrying multiple containers. Integrates a vortex protein mixer, removable fruit infuser, 150ml twist-off supplement chamber, solar battery cap, and smart LED intake tracker.
+                </p>
+              </div>
+              <div id="stage-action-slot" class="shrink-0">
+                <!-- Dynamic interactive button (e.g., Trigger LED Pulse Demo) -->
+              </div>
+            </div>
+
+            <!-- Technical Spec Pills -->
+            <div id="stage-metrics" class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-white/10 text-center">
+              <div class="bg-obsidian/60 rounded-xl p-2.5">
+                <div class="text-xs text-slate-400">Functions</div>
+                <div class="text-sm font-extrabold text-sky-400">5-in-1 Integrated</div>
+              </div>
+              <div class="bg-obsidian/60 rounded-xl p-2.5">
+                <div class="text-xs text-slate-400">Material</div>
+                <div class="text-sm font-extrabold text-white">BPA-Free Tritan</div>
+              </div>
+              <div class="bg-obsidian/60 rounded-xl p-2.5">
+                <div class="text-xs text-slate-400">Weight</div>
+                <div class="text-sm font-extrabold text-white">310g Ultralight</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Technical Specifications Strip -->
+      <div id="specs" class="mt-16 pt-12 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+          <div class="text-xs font-mono text-sky-400 uppercase mb-1">Total Volume</div>
+          <div class="text-xl font-black text-white">750 ml + 150 ml</div>
+          <div class="text-xs text-slate-400 mt-1">Main hydration + bottom powder pod</div>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+          <div class="text-xs font-mono text-sky-400 uppercase mb-1">Power Source</div>
+          <div class="text-xl font-black text-white">Solar Li-Cell</div>
+          <div class="text-xs text-slate-400 mt-1">Ambient indoor &amp; outdoor solar charging</div>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+          <div class="text-xs font-mono text-sky-400 uppercase mb-1">Reminder System</div>
+          <div class="text-xl font-black text-white">360° Smart LED</div>
+          <div class="text-xs text-slate-400 mt-1">Hourly hydration glow intervals</div>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+          <div class="text-xs font-mono text-sky-400 uppercase mb-1">Water Resistance</div>
+          <div class="text-xl font-black text-white">IPX7 Sealed</div>
+          <div class="text-xs text-slate-400 mt-1">Leak-proof lock &amp; washable body</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CONVERSION BUY BOX (LIGHT SECTION — BLAZE WEARABLES PURCHASE STYLE)
+  ====================================================================== -->
+  <section id="purchase" class="py-20 lg:py-28 bg-slate-50 text-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Two-Column Conversion Layout -->
+      <div class="bg-white rounded-[2rem] border border-slate-200/90 shadow-xl shadow-slate-200/60 p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- LEFT COLUMN: Interactive Product Gallery & Live Color Swatch Preview -->
+          <div class="lg:col-span-6 space-y-4">
+            
+            <!-- Main Gallery Stage -->
+            <div class="relative rounded-3xl bg-gradient-to-b from-slate-100 to-sky-50/70 border border-slate-200 p-6 sm:p-8 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[440px] overflow-hidden">
+              <!-- Top View Label Pill -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                <span id="gallery-view-badge" class="px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">
+                  Full Bottle View
+                </span>
+                <span id="gallery-color-badge" class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-bold shadow-sm">
+                  Glacier White
+                </span>
+              </div>
+
+              <!-- Dynamic SVG Product Render (Updates with Thumbnail & Colorway) -->
+              <div id="buybox-gallery-canvas" class="w-full flex items-center justify-center my-4 transition-all duration-300">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Caption Footer inside Gallery -->
+              <p id="gallery-caption" class="text-xs text-center text-slate-500 font-medium max-w-sm">
+                5-in-1 Aqua Fusion Bottle with solar cap, LED ring, removable infuser, and twist-off nutrition pod.
+              </p>
+            </div>
+
+            <!-- 4 Gallery Thumbnails -->
+            <div class="grid grid-cols-4 gap-3">
+              <button onclick="setGalleryView('full')" id="thumb-full" class="gallery-thumb p-2.5 rounded-2xl border-2 border-sky-600 bg-sky-50/60 text-center transition">
+                <div class="text-lg mb-0.5">🧴</div>
+                <div class="text-[11px] font-bold text-slate-900 leading-tight">Full Bottle</div>
+              </button>
+              <button onclick="setGalleryView('led')" id="thumb-led" class="gallery-thumb p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
+                <div class="text-lg mb-0.5">💡</div>
+                <div class="text-[11px] font-bold text-slate-700 leading-tight">LED Glow Mode</div>
+              </button>
+              <button onclick="setGalleryView('storage')" id="thumb-storage" class="gallery-thumb p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
+                <div class="text-lg mb-0.5">💊</div>
+                <div class="text-[11px] font-bold text-slate-700 leading-tight">Nutrition Pod</div>
+              </button>
+              <button onclick="setGalleryView('solar')" id="thumb-solar" class="gallery-thumb p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
+                <div class="text-lg mb-0.5">☀️</div>
+                <div class="text-[11px] font-bold text-slate-700 leading-tight">Solar &amp; Infuser</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Conversion Buy Box Controls -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+            
+            <!-- Product Header & Reviews -->
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-700 text-xs font-extrabold uppercase tracking-wider">In Stock • Ready to Ship</span>
+                <div class="flex items-center gap-1 text-amber-500 text-sm font-bold">
+                  <span>★★★★★</span>
+                  <span class="text-slate-600 text-xs font-semibold ml-1">4.9 (428 Athlete Reviews)</span>
+                </div>
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-950">
+                Aqua Fusion Bottle — 5-in-1 Smart Hydration
+              </h2>
+              <p class="text-sm text-slate-600 mt-2">
+                Grab and go—no more hassle. Built for athletes and gym enthusiasts (18–40) who demand effortless hydration tracking and portable nutrition.
+              </p>
+            </div>
+
+            <!-- Dynamic Price Display -->
+            <div class="flex items-baseline gap-3 pb-5 border-b border-slate-200">
+              <span id="buybox-price" class="text-3xl sm:text-4xl font-black text-slate-950">RM 200</span>
+              <span id="buybox-compare-price" class="text-base text-slate-400 line-through font-medium">RM 249</span>
+              <span id="buybox-savings-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">Save RM 49</span>
+            </div>
+
+            <!-- Step 1: Colorway Selector -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">1. Select Finish</span>
+                <span id="selected-color-name" class="text-xs font-bold text-sky-600">Glacier White</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <button onclick="selectColor('Glacier White', '#F8FAFC', '#0EA5E9')" id="color-btn-white" class="color-swatch-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-sky-600 bg-sky-50/50 text-left transition">
+                  <span class="w-5 h-5 rounded-full bg-white border border-slate-300 shadow-inner shrink-0"></span>
+                  <span class="text-xs font-bold text-slate-900">Glacier White</span>
+                </button>
+                <button onclick="selectColor('Electric Cobalt', '#0284C7', '#38BDF8')" id="color-btn-cobalt" class="color-swatch-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition">
+                  <span class="w-5 h-5 rounded-full bg-sky-600 border border-sky-700 shrink-0"></span>
+                  <span class="text-xs font-bold text-slate-800">Electric Cobalt</span>
+                </button>
+                <button onclick="selectColor('Stealth Blue', '#0F172A', '#0EA5E9')" id="color-btn-stealth" class="color-swatch-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition">
+                  <span class="w-5 h-5 rounded-full bg-slate-900 border border-slate-700 shrink-0"></span>
+                  <span class="text-xs font-bold text-slate-800">Stealth Blue</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Package / Bundle Selector -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">2. Select Package</span>
+                <span class="text-xs text-slate-500">Free Malaysia Shipping</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="selectPackage('single')" id="pkg-btn-single" class="pkg-btn p-4 rounded-2xl border-2 border-sky-600 bg-sky-50/60 text-left transition relative">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-extrabold text-slate-950">Single Bottle</span>
+                    <span class="text-sm font-black text-sky-700">RM 200</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">1× Aqua Fusion 5-in-1 Bottle + Infuser + Nutrition Pod</p>
+                </button>
+
+                <button onclick="selectPackage('duo')" id="pkg-btn-duo" class="pkg-btn p-4 rounded-2xl border border-slate-200 hover:border-sky-400 bg-white text-left transition relative">
+                  <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-extrabold uppercase">Most Popular</span>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-extrabold text-slate-950">Gym Duo Pack (2×)</span>
+                    <span class="text-sm font-black text-sky-700">RM 370</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">2× Aqua Fusion Bottles (Save RM 30 for training partners)</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Quantity & Add to Cart CTA -->
+            <div class="pt-2 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-3">
+                <!-- Quantity Stepper -->
+                <div class="flex items-center justify-between sm:justify-center border border-slate-300 rounded-2xl px-4 py-3 bg-slate-50 sm:w-36">
+                  <button onclick="updateBuyQty(-1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-black text-slate-700 flex items-center justify-center transition">−</button>
+                  <span id="buybox-qty" class="font-extrabold text-base text-slate-950 px-3">1</span>
+                  <button onclick="updateBuyQty(1)" aria-label="Increase quantity" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-black text-slate-700 flex items-center justify-center transition">+</button>
+                </div>
+
+                <!-- Primary Add to Cart Button -->
+                <button onclick="addToCartFromBuyBox()" class="flex-1 py-4 px-6 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-base shadow-lg shadow-sky-600/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                  <span id="add-to-cart-label">Add to Cart — RM 200</span>
+                </button>
+              </div>
+
+              <!-- Instant Express Checkout Trigger -->
+              <button onclick="openInstantCheckout()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <span>Instant Checkout</span>
+                <span class="text-sky-400">→</span>
+              </button>
+            </div>
+
+            <!-- Trust Badges Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200">
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">☀️</span>
+                <span>Solar Powered</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">🛡️</span>
+                <span>100% BPA-Free</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">⚡</span>
+                <span>1-Year Warranty</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">🚚</span>
+                <span>Free MY Shipping</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. QR CODE & SOCIAL CONNECT FOOTER (DARK SECTION)
+  ====================================================================== -->
+  <footer class="bg-obsidian text-white border-t border-white/10 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-center">
+        
+        <!-- Brand & Tagline -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                <circle cx="12" cy="14" r="3" class="fill-white/30" />
+              </svg>
+            </div>
+            <span class="font-extrabold tracking-tight text-white text-xl">AQUA<span class="text-sky-400">FUSION</span></span>
+          </div>
+          <p class="text-lg font-bold text-white">"One Bottle, Endless Possibilities"</p>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+            Glow &amp; stay hydrated. Designed to solve the inconvenience of carrying multiple containers for gym enthusiasts and everyday athletes.
           </p>
+
+          <!-- Social & Business Contact Links -->
+          <div class="pt-2 space-y-2.5 text-sm">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-sky-400 transition">
+              <span class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-sky-400">
+                <!-- Instagram Icon -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </span>
+              <span>Instagram: <strong class="text-white">@aquafusion.my</strong></span>
+            </a>
+
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-sky-400 transition">
+              <span class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-sky-400">
+                <!-- TikTok Music Note Icon -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                </svg>
+              </span>
+              <span>TikTok: <strong class="text-white">@aquafusionofficial</strong></span>
+            </a>
+
+            <a href="mailto:hello@aquafusion.com" class="flex items-center gap-3 text-slate-300 hover:text-sky-400 transition">
+              <span class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-sky-400">
+                <!-- Email Icon -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <span>Business Email: <strong class="text-white">hello@aquafusion.com</strong></span>
+            </a>
+          </div>
         </div>
 
-        <div>
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="#configurator">AEROX One Bottle</a></li>
-            <li><a href="#configurator">Charging Dock</a></li>
-            <li><a href="#configurator">Silicone Sleeves</a></li>
-            <li><a href="#configurator">Team & Bulk Orders</a></li>
+        <!-- Quick Navigation -->
+        <div class="lg:col-span-3 space-y-3 text-sm">
+          <h4 class="text-xs font-extrabold uppercase tracking-widest text-sky-400 mb-3">Explore Hardware</h4>
+          <ul class="space-y-2.5 text-slate-300">
+            <li><a href="#hero" class="hover:text-white transition">Product Overview</a></li>
+            <li><a href="#overview" class="hover:text-white transition">Problem vs. Solution</a></li>
+            <li><a href="#feature-previewer" class="hover:text-white transition">5-in-1 Interactive Preview</a></li>
+            <li><a href="#specs" class="hover:text-white transition">Technical Specifications</a></li>
+            <li><a href="#purchase" class="hover:text-white transition">Order Aqua Fusion (RM 200)</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4>Support</h4>
-          <ul>
-            <li><a href="#specs">Technical Specs</a></li>
-            <li><a href="#specs">Warranty & Returns</a></li>
-            <li><a href="#specs">Care & Cleaning Guide</a></li>
-            <li><a href="#specs">Track Your Order</a></li>
-          </ul>
+        <!-- QR Code Product Discovery Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-white/5 border border-white/15 rounded-3xl p-5 sm:p-6 flex items-center gap-5">
+            <!-- Crisp Vector QR Code Linking to Aqua Fusion Product Page -->
+            <div class="bg-white p-3 rounded-2xl shrink-0 shadow-lg">
+              <svg class="w-24 h-24 text-slate-950" viewBox="0 0 100 100" fill="currentColor" aria-label="QR code linking to Aqua Fusion product page">
+                <!-- Top-Left Finder Pattern -->
+                <path d="M10,10 h26 v26 h-26 z M15,15 v16 h16 v-16 z M19,19 h8 v8 h-8 z" />
+                <!-- Top-Right Finder Pattern -->
+                <path d="M64,10 h26 v26 h-26 z M69,15 v16 h16 v-16 z M73,19 h8 v8 h-8 z" />
+                <!-- Bottom-Left Finder Pattern -->
+                <path d="M10,64 h26 v26 h-26 z M15,69 v16 h16 v-16 z M19,73 h8 v8 h-8 z" />
+                <!-- Data Modules -->
+                <rect x="42" y="10" width="6" height="6" />
+                <rect x="52" y="10" width="6" height="12" />
+                <rect x="42" y="22" width="6" height="14" />
+                <rect x="10" y="42" width="12" height="6" />
+                <rect x="28" y="42" width="8" height="6" />
+                <rect x="42" y="42" width="16" height="16" fill="#0284C7" />
+                <rect x="64" y="42" width="10" height="6" />
+                <rect x="80" y="42" width="10" height="12" />
+                <rect x="14" y="52" width="16" height="6" />
+                <rect x="64" y="54" width="12" height="6" />
+                <rect x="42" y="64" width="6" height="12" />
+                <rect x="54" y="68" width="14" height="6" />
+                <rect x="74" y="64" width="16" height="6" />
+                <rect x="42" y="82" width="14" height="8" />
+                <rect x="62" y="80" width="10" height="10" />
+                <rect x="78" y="76" width="12" height="14" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                Instant Mobile Access
+              </span>
+              <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug">
+                Scan the QR code to discover more about the product
+              </h4>
+              <p class="text-xs text-slate-400 mt-1">
+                Point your camera to view setup guides, hydration schedules &amp; official promos.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#story">Our Story</a></li>
-            <li><a href="#performance">Hydration Science</a></li>
-            <li><a href="#reviews">Athlete Reviews</a></li>
-            <li><a href="#configurator">Press & Media Kit</a></li>
-          </ul>
-        </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 AEROX Wearables Inc. All rights reserved.</span>
-        <div style="display:flex; gap:1.5rem;">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Refund Policy</a>
-        </div>
+      <!-- Bottom Copyright & Proposal Team Credit -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Aqua Fusion Smart Hydration. All rights reserved.</p>
+        <p class="text-center sm:text-right">
+          Concept &amp; Product Proposal by Group A7 — Amirah Syahidah, Tan Hong Zhang, Sarah El Redha, Nur Humaira Insyirah &amp; Lim Xiao Hui.
+        </p>
       </div>
+
     </div>
   </footer>
 
-  <!-- ========================================================================
-       SLIDE-OVER SHOPPING BAG DRAWER
-       ======================================================================== -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag Drawer">
-    <div class="drawer-header">
-      <div style="font-weight:800; font-size:1.15rem;">Your Bag (<span id="drawerItemCount">1</span>)</div>
-      <button type="button" id="closeBagBtn" style="font-size:1.4rem; padding:0.25rem 0.5rem;" aria-label="Close bag">✕</button>
+  <!-- =====================================================================
+       SLIDE-OVER CART DRAWER & INSTANT CHECKOUT MODAL
+  ====================================================================== -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white text-slate-900 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="text-lg font-black text-slate-950">Your Gear Bag</h3>
+        <p class="text-xs text-slate-500">Free Express Shipping across Malaysia</p>
+      </div>
+      <button onclick="toggleCartDrawer()" aria-label="Close Cart" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
     </div>
 
-    <div class="promo-progress-box">
-      <div style="font-size:0.82rem; font-weight:700;" id="promoStatusText">
-        🎉 You unlocked <strong>FREE Express Shipping</strong> + <strong>Free Gift</strong>!
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="promoProgressFill" style="width: 75%;"></div>
-      </div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated via JS -->
     </div>
 
-    <div class="drawer-body" id="cartItemsContainer"></div>
-
-    <div class="drawer-footer">
-      <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.875rem; color:var(--text-muted-dark);">
-        <span>Shipping & 2-Yr Warranty</span>
-        <span style="color:#34d399; font-weight:700;">INCLUDED FREE</span>
+    <div class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-600 font-medium">Shipping</span>
+        <span class="text-emerald-600 font-bold">FREE</span>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
-        <span style="font-weight:700;">Subtotal</span>
-        <span style="font-size:1.65rem; font-weight:900;" id="drawerSubtotal">$89.00</span>
+      <div class="flex items-center justify-between text-lg font-black text-slate-950">
+        <span>Total</span>
+        <span id="cart-total-display">RM 0</span>
       </div>
-      <button type="button" class="btn btn-primary" id="checkoutBtn" style="width:100%;">
-        Proceed to Secure Checkout
+      <button onclick="completeMockOrder()" class="w-full py-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-lg shadow-sky-600/25 transition">
+        Proceed to Checkout
       </button>
     </div>
   </aside>
 
-  <!-- Non-blocking Toast Message -->
-  <div class="toast-notice" id="toastNotice" role="status">Added to your bag!</div>
+  <!-- Order Confirmation Toast / Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border border-slate-200">
+      <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+        ✓
+      </div>
+      <h3 class="text-2xl font-black text-slate-950">Order Confirmed!</h3>
+      <p id="order-modal-summary" class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Thank you for choosing Aqua Fusion. Your 5-in-1 Smart Hydration Bottle is being prepared for dispatch.
+      </p>
+      <div class="mt-6 p-4 rounded-2xl bg-slate-100 text-xs text-slate-600 font-mono">
+        ORDER REF: #AF-2026-8841 • GLOW &amp; STAY HYDRATED
+      </div>
+      <button onclick="closeOrderModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition">
+        Continue Exploring
+      </button>
+    </div>
+  </div>
 
-  <!-- ========================================================================
-       VANILLA JAVASCRIPT INTERACTIVITY
-       ======================================================================== -->
+  <!-- =====================================================================
+       JAVASCRIPT INTERACTIVITY
+  ====================================================================== -->
   <script>
-    (function () {
-      /* ----------------------------------------------------------------------
-         1. STATE MANAGEMENT
-         ---------------------------------------------------------------------- */
-      const state = {
-        selectedVariant: 'Obsidian Black',
-        unitPrice: 89,
-        quantity: 1,
-        selectedGift: 'Magnetic Travel Charger',
-        addons: [], // { id, name, price }
-        cart: [
-          {
-            id: 'aerox-Obsidian Black',
-            name: 'AEROX One — Obsidian Black',
-            subtitle: 'Includes Free Magnetic Travel Charger',
-            price: 89,
-            qty: 1
-          }
-        ]
-      };
-
-      /* ----------------------------------------------------------------------
-         2. HERO BOTTLE COLOR PREVIEWER
-         ---------------------------------------------------------------------- */
-      const heroSwatches = document.querySelectorAll('.swatch-dot');
-      const heroFinishLabel = document.getElementById('heroFinishLabel');
-      const gradStop1 = document.getElementById('gradStop1');
-      const gradStop2 = document.getElementById('gradStop2');
-      const gradStop3 = document.getElementById('gradStop3');
-
-      heroSwatches.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          heroSwatches.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          heroFinishLabel.textContent = btn.dataset.color.toUpperCase();
-          gradStop1.setAttribute('stop-color', btn.dataset.g1);
-          gradStop2.setAttribute('stop-color', btn.dataset.g2);
-          gradStop3.setAttribute('stop-color', btn.dataset.g3);
-        });
-      });
-
-      /* ----------------------------------------------------------------------
-         3. INTERACTIVE CIRCULAR AMOLED SCREEN PREVIEWER ('WHY AEROX')
-         ---------------------------------------------------------------------- */
-      const featureData = {
-        sip: {
-          kicker: 'LAST SIP DETECTED',
-          main: '+180 mL',
-          sub: '2,150 / 2,750 mL Today',
-          ringOffset: 150,
-          ringColor: '#ff4d1c',
-          showBars: false,
-          uv: false,
-          caption: 'LIVE TELEMETRY: Optical ToF sensor updates within 1.5s of closing the lid.'
-        },
-        goal: {
-          kicker: 'DAILY TARGET',
-          main: '2,750 mL',
-          sub: 'Calibrated: 78 kg • High Output',
-          ringOffset: 0,
-          ringColor: '#10b981',
-          showBars: false,
-          uv: false,
-          caption: 'SMART CALIBRATION: Set weight & sweat intensity directly on-screen—no phone needed.'
-        },
-        remind: {
-          kicker: 'HYDRATION PACE',
-          main: 'DRINK NOW',
-          sub: '140 mL behind hourly pace',
-          ringOffset: 340,
-          ringColor: '#f59e0b',
-          showBars: false,
-          uv: false,
-          caption: 'GENTLE HALO PULSE: Visual ring alerts keep you ahead of dehydration without loud beeps.'
-        },
-        weekly: {
-          kicker: '7-DAY STREAK',
-          main: '94% AVG',
-          sub: '6 of 7 Days Hit Target',
-          ringOffset: 45,
-          ringColor: '#00e5ff',
-          showBars: true,
-          uv: false,
-          caption: 'ON-DEVICE HISTORY: View your full 7-day hydration consistency right on the lid.'
-        },
-        temp: {
-          kicker: 'LIQUID TEMP',
-          main: '3.8 °C',
-          sub: 'Ice Cold • 22h Remaining',
-          ringOffset: 90,
-          ringColor: '#00e5ff',
-          showBars: false,
-          uv: false,
-          caption: 'THERMAL PROBE: Instant internal temperature readout before every sip.'
-        },
-        uv: {
-          kicker: 'UV-C STERILIZING',
-          main: '99.9%',
-          sub: '275nm Cycle • 42s Left',
-          ringOffset: 210,
-          ringColor: '#9d4edd',
-          showBars: false,
-          uv: true,
-          caption: 'SELF-CLEANING LID: Hospital-grade UV-C neutralizes odor-causing bio-film automatically.'
-        }
-      };
-
-      const featureTabBtns = document.querySelectorAll('.feature-tab-btn');
-      const amoledScreen = document.getElementById('amoledScreen');
-      const amoledRingProgress = document.getElementById('amoledRingProgress');
-      const screenKicker = document.getElementById('screenKicker');
-      const screenMainStat = document.getElementById('screenMainStat');
-      const screenSubStat = document.getElementById('screenSubStat');
-      const screenBars = document.getElementById('screenBars');
-      const lidCaption = document.getElementById('lidCaption');
-
-      featureTabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          featureTabBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const data = featureData[btn.dataset.feature];
-          if (!data) return;
-
-          screenKicker.textContent = data.kicker;
-          screenKicker.style.color = data.ringColor;
-          screenMainStat.textContent = data.main;
-          screenSubStat.textContent = data.sub;
-          amoledRingProgress.style.strokeDashoffset = data.ringOffset;
-          amoledRingProgress.style.stroke = data.ringColor;
-          lidCaption.textContent = data.caption;
-
-          screenBars.classList.toggle('visible', data.showBars);
-          amoledScreen.classList.toggle('uv-active', data.uv);
-        });
-      });
-
-      /* ----------------------------------------------------------------------
-         4. STEP-BY-STEP PRODUCT CONFIGURATOR ('BUILD YOURS')
-         ---------------------------------------------------------------------- */
-      const variantOptions = document.querySelectorAll('.variant-option');
-      const giftOptions = document.querySelectorAll('.gift-option');
-      const addonItems = document.querySelectorAll('.addon-item');
-      const qtyMinus = document.getElementById('qtyMinus');
-      const qtyPlus = document.getElementById('qtyPlus');
-      const qtyValue = document.getElementById('qtyValue');
-
-      function updateConfiguratorSummary() {
-        const baseSubtotal = state.unitPrice * state.quantity;
-        const bundleDiscount = state.quantity >= 2 ? Math.round(baseSubtotal * 0.15) : 0;
-        const addonsTotal = state.addons.reduce((sum, item) => sum + item.price, 0);
-        const finalTotal = baseSubtotal - bundleDiscount + addonsTotal;
-        const totalSavings = 24 + bundleDiscount;
-
-        document.getElementById('summaryMainLabel').textContent =
-          `AEROX One — ${state.selectedVariant} (×${state.quantity})`;
-        document.getElementById('summaryMainPrice').textContent = `$${baseSubtotal.toFixed(2)}`;
-        document.getElementById('summaryGiftLabel').textContent = `Gift: ${state.selectedGift}`;
-
-        const discountRow = document.getElementById('summaryDiscountRow');
-        if (bundleDiscount > 0) {
-          discountRow.style.display = 'flex';
-          document.getElementById('summaryDiscountAmount').textContent = `-$${bundleDiscount.toFixed(2)}`;
-        } else {
-          discountRow.style.display = 'none';
-        }
-
-        const addonsContainer = document.getElementById('summaryAddonsContainer');
-        addonsContainer.innerHTML = state.addons
-          .map(
-            (a) => `
-            <div class="summary-line">
-              <span>${a.name}</span>
-              <strong>+$${a.price.toFixed(2)}</strong>
-            </div>`
-          )
-          .join('');
-
-        document.getElementById('summarySavingsBadge').textContent =
-          `You Save $${totalSavings.toFixed(2)} (Free Gift${bundleDiscount > 0 ? ' + 15% Bundle' : ''})`;
-        document.getElementById('summaryTotalPrice').textContent = `$${finalTotal.toFixed(2)}`;
+    // ---------------------------------------------------------------------
+    // 1. HERO INTERACTIVE HOTSPOT DATA
+    // ---------------------------------------------------------------------
+    const heroPartsData = {
+      solar: {
+        title: '1. Solar Battery Cap (Zero Cables)',
+        tag: 'UNIQUE FEATURE',
+        desc: 'Top-mounted photovoltaic array harvests ambient gym lighting and outdoor sunlight to keep your smart hydration telemetry powered 24/7.'
+      },
+      led: {
+        title: '2. Smart LED Hydration Reminder Ring',
+        tag: 'GLOW & STAY HYDRATED',
+        desc: '360° high-luminance ocean-blue LED ring pulses gently on schedule to remind athletes and gym enthusiasts to drink water consistently.'
+      },
+      infuser: {
+        title: '3. Removable Fruit Infuser & 5-in-1 Vessel',
+        tag: 'MODULAR CORE',
+        desc: '750ml BPA-free Tritan shaker vessel with a removable center fruit infuser basket for natural citrus, berry, or mint electrolytes.'
+      },
+      storage: {
+        title: '4. Detachable Nutrition Storage Pod',
+        tag: '150ML TWIST-OFF',
+        desc: 'Precision-threaded bottom storage compartment holds a full scoop of whey protein, pre-workout, or daily vitamins—no extra containers required.'
       }
+    };
 
-      variantOptions.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          variantOptions.forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          state.selectedVariant = btn.dataset.variant;
-          state.unitPrice = Number(btn.dataset.price);
-          updateConfiguratorSummary();
-        });
-      });
+    function highlightHeroPart(partKey) {
+      const data = heroPartsData[partKey];
+      if (!data) return;
+      document.getElementById('hero-hotspot-label').textContent = data.tag;
+      document.getElementById('hero-part-title').textContent = data.title;
+      document.getElementById('hero-part-desc').textContent = data.desc;
+    }
 
-      giftOptions.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          giftOptions.forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          state.selectedGift = btn.dataset.gift;
-          updateConfiguratorSummary();
-        });
-      });
+    // ---------------------------------------------------------------------
+    // 2. INTERACTIVE FEATURE PREVIEWER (BLAZE WEARABLES STYLE)
+    // ---------------------------------------------------------------------
+    let ledPulseActive = true;
 
-      addonItems.forEach((item) => {
-        const toggleBtn = item.querySelector('.addon-toggle');
-        toggleBtn.addEventListener('click', () => {
-          const id = item.dataset.addonId;
-          const name = item.dataset.addonName;
-          const price = Number(item.dataset.addonPrice);
-          const existingIndex = state.addons.findIndex((a) => a.id === id);
-
-          if (existingIndex > -1) {
-            state.addons.splice(existingIndex, 1);
-            item.classList.remove('selected');
-            toggleBtn.textContent = '+ Add';
-          } else {
-            state.addons.push({ id, name, price });
-            item.classList.add('selected');
-            toggleBtn.textContent = '✓ Added';
-          }
-          updateConfiguratorSummary();
-        });
-      });
-
-      qtyMinus.addEventListener('click', () => {
-        if (state.quantity > 1) {
-          state.quantity -= 1;
-          qtyValue.textContent = state.quantity;
-          updateConfiguratorSummary();
-        }
-      });
-
-      qtyPlus.addEventListener('click', () => {
-        if (state.quantity < 10) {
-          state.quantity += 1;
-          qtyValue.textContent = state.quantity;
-          updateConfiguratorSummary();
-        }
-      });
-
-      /* ----------------------------------------------------------------------
-         5. SLIDE-OVER BAG DRAWER & LIVE CART RENDERING
-         ---------------------------------------------------------------------- */
-      const bagDrawer = document.getElementById('bagDrawer');
-      const drawerBackdrop = document.getElementById('drawerBackdrop');
-      const openBagBtn = document.getElementById('openBagBtn');
-      const closeBagBtn = document.getElementById('closeBagBtn');
-      const addToBagBtn = document.getElementById('addToBagBtn');
-      const toastNotice = document.getElementById('toastNotice');
-
-      function showToast(msg) {
-        toastNotice.textContent = msg;
-        toastNotice.classList.add('show');
-        setTimeout(() => toastNotice.classList.remove('show'), 2600);
-      }
-
-      function openDrawer() {
-        bagDrawer.classList.add('open');
-        drawerBackdrop.classList.add('open');
-      }
-
-      function closeDrawer() {
-        bagDrawer.classList.remove('open');
-        drawerBackdrop.classList.remove('open');
-      }
-
-      openBagBtn.addEventListener('click', openDrawer);
-      closeBagBtn.addEventListener('click', closeDrawer);
-      drawerBackdrop.addEventListener('click', closeDrawer);
-
-      function renderCart() {
-        const container = document.getElementById('cartItemsContainer');
-        const navCount = document.getElementById('navBagCount');
-        const drawerCount = document.getElementById('drawerItemCount');
-        const subtotalEl = document.getElementById('drawerSubtotal');
-        const promoText = document.getElementById('promoStatusText');
-        const promoFill = document.getElementById('promoProgressFill');
-
-        const totalUnits = state.cart.reduce((sum, item) => sum + item.qty, 0);
-        const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-        navCount.textContent = totalUnits;
-        drawerCount.textContent = totalUnits;
-        subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-
-        if (subtotal >= 150) {
-          promoText.innerHTML = '🔥 <strong>VIP Tier Unlocked:</strong> Free Shipping + Free Gift + Priority Handling!';
-          promoFill.style.width = '100%';
-        } else {
-          const remaining = Math.max(0, 150 - subtotal);
-          promoText.innerHTML = `Add <strong>$${remaining.toFixed(0)} more</strong> for VIP Priority Handling (Free Shipping Unlocked!)`;
-          promoFill.style.width = `${Math.min(100, (subtotal / 150) * 100)}%`;
-        }
-
-        if (state.cart.length === 0) {
-          container.innerHTML = `<p style="color:var(--text-muted-dark); text-align:center; margin-top:2rem;">Your bag is currently empty.</p>`;
-          return;
-        }
-
-        container.innerHTML = state.cart
-          .map(
-            (item, idx) => `
-            <div class="cart-item-card">
-              <div>
-                <div style="font-weight:700; font-size:0.95rem;">${item.name}</div>
-                <div style="font-size:0.78rem; color:var(--text-muted-dark); margin-top:0.2rem;">${item.subtitle}</div>
-                <div style="font-weight:800; color:var(--accent); margin-top:0.35rem;">$${(item.price * item.qty).toFixed(2)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
-                <button type="button" data-cart-dec="${idx}" style="width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.1); font-weight:700;">−</button>
-                <span style="font-weight:700; min-width:18px; text-align:center;">${item.qty}</span>
-                <button type="button" data-cart-inc="${idx}" style="width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.1); font-weight:700;">+</button>
-              </div>
-            </div>`
-          )
-          .join('');
-
-        container.querySelectorAll('[data-cart-dec]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.cartDec);
-            if (state.cart[idx].qty > 1) {
-              state.cart[idx].qty -= 1;
-            } else {
-              state.cart.splice(idx, 1);
-            }
-            renderCart();
-          });
-        });
-
-        container.querySelectorAll('[data-cart-inc]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.cartInc);
-            state.cart[idx].qty += 1;
-            renderCart();
-          });
-        });
-      }
-
-      addToBagBtn.addEventListener('click', () => {
-        const bottleKey = `aerox-${state.selectedVariant}`;
-        const existing = state.cart.find((item) => item.id === bottleKey);
-        const effectiveUnitPrice = state.quantity >= 2 ? Math.round(state.unitPrice * 0.85) : state.unitPrice;
-
-        if (existing) {
-          existing.qty += state.quantity;
-          existing.price = effectiveUnitPrice;
-          existing.subtitle = `Includes Free ${state.selectedGift}`;
-        } else {
-          state.cart.push({
-            id: bottleKey,
-            name: `AEROX One — ${state.selectedVariant}`,
-            subtitle: `Includes Free ${state.selectedGift}`,
-            price: effectiveUnitPrice,
-            qty: state.quantity
-          });
-        }
-
-        state.addons.forEach((addon) => {
-          const existingAddon = state.cart.find((item) => item.id === addon.id);
-          if (existingAddon) {
-            existingAddon.qty += 1;
-          } else {
-            state.cart.push({
-              id: addon.id,
-              name: addon.name,
-              subtitle: 'Hardware Accessory',
-              price: addon.price,
-              qty: 1
-            });
-          }
-        });
-
-        renderCart();
-        openDrawer();
-        showToast(`Added ${state.selectedVariant} build to your bag!`);
-      });
-
-      document.getElementById('checkoutBtn').addEventListener('click', () => {
-        showToast('Demo Checkout Ready — Connect Stripe or Shopify Storefront API.');
-      });
-
-      /* ----------------------------------------------------------------------
-         6. ACCORDION FAQ INTERACTIVITY
-         ---------------------------------------------------------------------- */
-      document.querySelectorAll('.faq-question').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.parentElement;
-          item.classList.toggle('open');
-        });
-      });
-
-      /* ----------------------------------------------------------------------
-         7. FILTERABLE & SORTABLE CUSTOMER REVIEWS
-         ---------------------------------------------------------------------- */
-      const reviewsData = [
-        {
-          author: 'Liam K.',
-          rating: 5,
-          variant: 'Obsidian Black',
-          date: 20261208,
-          title: 'Finally a smart bottle that doesn’t need an app',
-          body: 'I’ve tried three other connected bottles and abandoned all of them because Bluetooth sync was annoying. Having the OLED readout right on the cap makes me drink 3L every single day.'
-        },
-        {
-          author: 'Sophia M.',
-          rating: 5,
-          variant: 'Blush Pink',
-          date: 20261205,
-          title: 'Stays ice cold through 90-minute hot yoga',
-          body: 'The finish looks super clean and the UV-C cycle keeps it smelling brand new. Love seeing the exact water temp before taking a sip.'
-        },
-        {
-          author: 'Andre T.',
-          rating: 5,
-          variant: 'Cobalt Blue',
-          date: 20261129,
-          title: 'Battery actually lasts a full month',
-          body: 'Charged it on day one and still at 28% three weeks later with daily gym use. The optical sensor is dead accurate.'
-        },
-        {
-          author: 'Hannah R.',
-          rating: 4,
-          variant: 'Titanium Grey',
-          date: 20261121,
-          title: 'Solid build quality, fits my car cupholder',
-          body: 'Heavy-duty steel construction and crisp screen outdoors. Took one star off only because I wish there was a 32 oz version too!'
-        },
-        {
-          author: 'Carlos D.',
-          rating: 5,
-          variant: 'Obsidian Black',
-          date: 20261114,
-          title: 'Game changer for marathon prep',
-          body: 'The hourly pace reminder ring saved me during long Sunday runs. Worth every penny for serious endurance training.'
-        },
-        {
-          author: 'Maya P.',
-          rating: 5,
-          variant: 'Cobalt Blue',
-          date: 20261102,
-          title: 'Gift for my husband—now I want one',
-          body: 'Bought the Cobalt Blue with the charging dock. The magnetic snap charger feels like Apple-level hardware engineering.'
-        }
-      ];
-
-      const reviewsGrid = document.getElementById('reviewsGrid');
-      const filterRating = document.getElementById('filterRating');
-      const filterColor = document.getElementById('filterColor');
-      const sortReviews = document.getElementById('sortReviews');
-
-      function renderReviews() {
-        const ratingVal = filterRating.value;
-        const colorVal = filterColor.value;
-        const sortVal = sortReviews.value;
-
-        let filtered = reviewsData.filter((r) => {
-          const matchesRating =
-            ratingVal === 'all' ||
-            (ratingVal === '5' && r.rating === 5) ||
-            (ratingVal === '4' && r.rating >= 4);
-          const matchesColor = colorVal === 'all' || r.variant === colorVal;
-          return matchesRating && matchesColor;
-        });
-
-        filtered.sort((a, b) => {
-          if (sortVal === 'highest') return b.rating - a.rating || b.date - a.date;
-          return b.date - a.date;
-        });
-
-        if (filtered.length === 0) {
-          reviewsGrid.innerHTML = `<p style="color:var(--text-muted-light);">No reviews match the selected filters.</p>`;
-          return;
-        }
-
-        reviewsGrid.innerHTML = filtered
-          .map(
-            (r) => `
-            <article class="review-card">
-              <div>
-                <div class="review-header">
-                  <span style="color:#f59e0b; letter-spacing:1px;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
-                  <span class="verified-badge">✓ Verified Buyer</span>
-                </div>
-                <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.45rem;">${r.title}</h3>
-                <p style="font-size:0.9rem; color:var(--text-muted-light);">${r.body}</p>
-              </div>
-              <div>
-                <div style="font-size:0.82rem; font-weight:700; margin-top:0.75rem;">${r.author}</div>
-                <span class="review-variant-tag">Finish: ${r.variant}</span>
-              </div>
-            </article>`
-          )
-          .join('');
-      }
-
-      filterRating.addEventListener('change', renderReviews);
-      filterColor.addEventListener('change', renderReviews);
-      sortReviews.addEventListener('change', renderReviews);
-
-      // Initialize UI on load
-      updateConfiguratorSummary();
-      renderCart();
-      renderReviews();
-    })();
-  </script>
-</body>
-</html>
+    const previewFeatures = {
+      '5in1': {
+        telemetry: 'MODE: 5-IN-1 SYSTEM OVERVIEW',
+        badge: 'Space-Saving Architecture',
+        title: '5 Functions. 1 Sleek Footprint.',
+        description: 'Solves the inconvenience of carrying multiple containers. Combines a protein shaker, removable fruit infuser, detachable supplement pod, solar battery, and smart hydration tracker.',
+        metrics: [
+          { label: 'Functions', value: '5-in-1 Integrated', highlight: true },
+          { label: 'Material', value: 'BPA-Free Tritan', highlight: false },
+          { label: 'Weight', value: '310g Ultralight', highlight: false }
+        ],
+        actionHtml: `<a href="#purchase" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition inline-block">Configure Yours →</a>`,
+        renderVisual: () => `
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full text-center">
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
+              <span class="text-2xl mb-1.5">🥤</span>
+              <span class="text-xs font-extrabold text-white">1. Shaker</span>
+              <span class="text-[10px] text-slate-400 mt-0.5">Smooth vortex mix</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
+              <span class="text-2xl mb-1.5">🍋</span>
+              <span class="text-xs font-extrabold text-white">2. Infuser</span>
+              <span class="text-[10px] text-slate-400 mt-0.5">Removable core</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
+              <span class="text-2xl mb-1.5">💊</span>
+              <span class="text-xs font-extrabold text-white">3. Storage</span>
+              <span class="text-[10px] text-slate-400 mt-0.5">150ml twist pod</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
+              <span class="text-2xl mb-1.5">💡</span>
+              <span class="text-xs font-extrabold text-white">4. Tracker</span>
+              <span class="text-[10px] text-slate-400 mt-0.5">LED intake alert</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400 flex flex-col items-center justify-center">
+              <span class="text-2xl mb-1.5">☀️</span>
+              <span class="text-xs font-extrabold text-sky-300">5. Solar Cap</span>
+              <span class="text-[10px] text-sky-200/80 mt-0.5">Cable-free power</span>
+            </div>
+          </div>
+        `
+      },
+      'led': {
+        telemetry: 'MODE: SMART LED HYDRATION REMINDER',
+        badge: 'Glow & Stay Hydrated',
+        title: 'Visual 360° Hydration Cue',
+        description: 'Never forget your daily water intake goal. When it is time to hydrate, the collar ring illuminates with a crisp ocean-blue pulse visible across the gym floor.',
+        metrics: [
+          { label: 'LED Spectrum', value: '470nm Ocean Blue', highlight: true },
+          { label: 'Alert Interval', value: 'Every 45 / 60 Min', highlight: false },
+          { label: 'Visibility', value: '360° Full Ring', highlight: false }
+        ],
+        actionHtml: `<button onclick="triggerLedDemoPulse()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-sky-500/30 transition">✨ Simulate LED Pulse</button>`,
+        renderVisual: () => `
+          <div class="flex flex-col items-center justify-center w-full py-2">
+            <div id="led-demo-ring" class="relative w-44 h-44 rounded-full flex items-center justify-center transition-all duration-500 ${ledPulseActive ? 'shadow-[0_0_55px_rgba(14,165,233,0.85)] border-4 border-sky-400 bg-sky-500/15' : 'border-4 border-slate-700 bg-slate-900'}">
+              <div class="w-32 h-32 rounded-full bg-obsidian border border-white/10 flex flex-col items-center justify-center text-center p-3">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400">INTAKE GOAL</span>
+                <span class="text-2xl font-black text-white mt-0.5">1,750<span class="text-xs font-normal text-slate-400">ml</span></span>
+              
