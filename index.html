@@ -92,6 +92,7 @@
       border-radius: 9999px;
       border: 2px solid #38BDF8;
       animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      pointer-events: none;
     }
     @keyframes ping {
       75%, 100% {
@@ -135,7 +136,7 @@
       <!-- Header Actions -->
       <div class="flex items-center gap-3">
         <!-- Cart Trigger Button -->
-        <button id="header-cart-btn" onclick="toggleCartDrawer()" aria-label="Open Cart" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+        <button type="button" id="header-cart-btn" onclick="toggleCartDrawer()" aria-label="Open Cart" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
@@ -233,17 +234,17 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 SOLAR_CELL: CHARGING
               </span>
-              <span id="hero-hotspot-label" class="font-semibold text-white bg-white/10 px-2.5 py-0.5 rounded-md">
+              <button type="button" onclick="resetHeroHotspot()" id="hero-hotspot-label" class="font-semibold text-white bg-white/10 hover:bg-sky-500/20 hover:text-sky-300 px-2.5 py-0.5 rounded-md transition cursor-pointer" title="Click to show Full Bottle View">
                 Tap Hotspots to Inspect
-              </span>
+              </button>
             </div>
 
             <!-- Interactive Hardware Bottle SVG Diagram -->
             <div class="relative my-4 flex justify-center items-center h-[390px] sm:h-[430px] animate-float">
               <!-- Blue Ambient Halo -->
-              <div class="absolute w-60 h-60 rounded-full bg-sky-500/20 blur-3xl"></div>
+              <div class="absolute w-60 h-60 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
 
-              <svg viewBox="0 0 320 460" class="w-full h-full max-w-[290px] drop-shadow-[0_25px_35px_rgba(2,132,199,0.35)]" aria-label="Aqua Fusion Bottle Modular Hardware Diagram">
+              <svg viewBox="0 0 320 460" class="relative z-10 w-full h-full max-w-[290px] drop-shadow-[0_25px_35px_rgba(2,132,199,0.35)]" aria-label="Aqua Fusion Bottle Modular Hardware Diagram">
                 <defs>
                   <linearGradient id="bottleBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.22" />
@@ -270,7 +271,7 @@
                 <path d="M125 32 C125 10, 195 10, 195 32" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" />
 
                 <!-- 1. SOLAR BATTERY CAP -->
-                <g class="cursor-pointer" onclick="highlightHeroPart('solar')">
+                <g id="hero-svg-solar" class="cursor-pointer transition-opacity" onclick="highlightHeroPart('solar')">
                   <rect x="96" y="32" width="128" height="36" rx="10" fill="url(#capGrad)" stroke="#38BDF8" stroke-width="1.5" />
                   <!-- Solar Photovoltaic Cells -->
                   <rect x="108" y="38" width="104" height="12" rx="4" fill="url(#solarPanelGrad)" />
@@ -280,13 +281,13 @@
                 </g>
 
                 <!-- 2. SMART LED HYDRATION RING -->
-                <g class="cursor-pointer" onclick="highlightHeroPart('led')">
+                <g id="hero-svg-led" class="cursor-pointer transition-opacity" onclick="highlightHeroPart('led')">
                   <rect x="92" y="70" width="136" height="14" rx="7" fill="#0EA5E9" class="animate-pulse-glow" />
                   <rect x="96" y="74" width="128" height="6" rx="3" fill="#E0F2FE" />
                 </g>
 
                 <!-- 3. MAIN TRITAN VESSEL + SHAKER + REMOVABLE FRUIT INFUSER -->
-                <g class="cursor-pointer" onclick="highlightHeroPart('infuser')">
+                <g id="hero-svg-infuser" class="cursor-pointer transition-opacity" onclick="highlightHeroPart('infuser')">
                   <!-- Outer Bottle Wall -->
                   <rect x="86" y="86" width="148" height="245" rx="22" fill="url(#bottleBodyGrad)" stroke="#BAE6FD" stroke-width="2" />
                   
@@ -315,7 +316,7 @@
                 </g>
 
                 <!-- 4. DETACHABLE NUTRITION STORAGE COMPARTMENT -->
-                <g class="cursor-pointer" onclick="highlightHeroPart('storage')">
+                <g id="hero-svg-storage" class="cursor-pointer transition-opacity" onclick="highlightHeroPart('storage')">
                   <!-- Twist-Lock Collar -->
                   <rect x="88" y="335" width="144" height="12" rx="4" fill="#0284C7" />
                   <!-- Bottom Supplement Pod -->
@@ -328,17 +329,22 @@
               </svg>
 
               <!-- Interactive Hotspot Buttons Overlaid -->
-              <button onclick="highlightHeroPart('solar')" class="hotspot-dot absolute top-6 right-8 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Solar Battery Cap">1</button>
-              <button onclick="highlightHeroPart('led')" class="hotspot-dot absolute top-16 left-6 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Smart LED Hydration Ring">2</button>
-              <button onclick="highlightHeroPart('infuser')" class="hotspot-dot absolute top-1/2 right-5 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Removable Fruit Infuser & Shaker">3</button>
-              <button onclick="highlightHeroPart('storage')" class="hotspot-dot absolute bottom-8 left-8 w-7 h-7 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Detachable Nutrition Storage">4</button>
+              <button type="button" id="hotspot-btn-solar" onclick="highlightHeroPart('solar')" class="hotspot-dot z-20 cursor-pointer absolute top-6 right-8 w-8 h-8 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Solar Battery Cap">1</button>
+              <button type="button" id="hotspot-btn-led" onclick="highlightHeroPart('led')" class="hotspot-dot z-20 cursor-pointer absolute top-16 left-6 w-8 h-8 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Smart LED Hydration Ring">2</button>
+              <button type="button" id="hotspot-btn-infuser" onclick="highlightHeroPart('infuser')" class="hotspot-dot z-20 cursor-pointer absolute top-1/2 right-5 w-8 h-8 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Removable Fruit Infuser & Shaker">3</button>
+              <button type="button" id="hotspot-btn-storage" onclick="highlightHeroPart('storage')" class="hotspot-dot z-20 cursor-pointer absolute bottom-8 left-8 w-8 h-8 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg hover:scale-110 transition" title="Detachable Nutrition Storage">4</button>
             </div>
 
             <!-- Dynamic Hero Hotspot Readout Box -->
             <div id="hero-hotspot-info" class="bg-white/5 border border-white/10 rounded-2xl p-4 text-left transition-all">
-              <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
                 <span id="hero-part-title" class="text-sm font-bold text-sky-400">5-in-1 Modular Architecture</span>
-                <span id="hero-part-tag" class="text-[11px] font-mono text-slate-400">ALL-IN-ONE SYSTEM</span>
+                <div class="flex items-center gap-2">
+                  <span id="hero-part-tag" class="text-[11px] font-mono text-slate-400">FULL BOTTLE VIEW</span>
+                  <button type="button" id="hero-reset-btn" onclick="resetHeroHotspot()" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition cursor-pointer">
+                    Full Bottle View
+                  </button>
+                </div>
               </div>
               <p id="hero-part-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Click any numbered hardware node above to inspect the Solar Battery Cap, Smart LED Ring, Removable Fruit Infuser, or Detachable Nutrition Storage.
@@ -458,7 +464,7 @@
         <div class="lg:col-span-5 flex flex-col gap-3">
           
           <!-- Tab 1: Multifunctional 5-in-1 Design -->
-          <button id="tab-btn-5in1" onclick="selectPreviewFeature('5in1')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-sky-500/15 border-sky-400 shadow-lg shadow-sky-500/10">
+          <button type="button" id="tab-btn-5in1" onclick="selectPreviewFeature('5in1')" class="feature-tab cursor-pointer text-left p-5 rounded-2xl border transition-all bg-sky-500/15 border-sky-400 shadow-lg shadow-sky-500/10">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">01 / MODULAR ARCHITECTURE</span>
               <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">Core USP</span>
@@ -470,7 +476,7 @@
           </button>
 
           <!-- Tab 2: LED Hydration Reminder -->
-          <button id="tab-btn-led" onclick="selectPreviewFeature('led')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
+          <button type="button" id="tab-btn-led" onclick="selectPreviewFeature('led')" class="feature-tab cursor-pointer text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">02 / SMART TELEMETRY</span>
               <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300 font-semibold">Interactive Demo</span>
@@ -482,7 +488,7 @@
           </button>
 
           <!-- Tab 3: Solar Battery Powered -->
-          <button id="tab-btn-solar" onclick="selectPreviewFeature('solar')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
+          <button type="button" id="tab-btn-solar" onclick="selectPreviewFeature('solar')" class="feature-tab cursor-pointer text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">03 / ZERO-CABLE POWER</span>
               <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Unique Feature</span>
@@ -494,7 +500,7 @@
           </button>
 
           <!-- Tab 4: Detachable Nutrition Storage & Removable Fruit Infuser -->
-          <button id="tab-btn-storage" onclick="selectPreviewFeature('storage')" class="feature-tab text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
+          <button type="button" id="tab-btn-storage" onclick="selectPreviewFeature('storage')" class="feature-tab cursor-pointer text-left p-5 rounded-2xl border transition-all bg-white/[0.03] border-white/10 hover:bg-white/[0.07]">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">04 / DUAL-CHAMBER PODS</span>
               <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300 font-semibold">Exploded View</span>
@@ -603,10 +609,10 @@
             <!-- Main Gallery Stage -->
             <div class="relative rounded-3xl bg-gradient-to-b from-slate-100 to-sky-50/70 border border-slate-200 p-6 sm:p-8 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[440px] overflow-hidden">
               <!-- Top View Label Pill -->
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span id="gallery-view-badge" class="px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">
+              <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+                <button type="button" onclick="setGalleryView('full')" id="gallery-view-badge" class="px-3 py-1 rounded-full bg-white/90 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition cursor-pointer" title="Click to show Full Bottle View">
                   Full Bottle View
-                </span>
+                </button>
                 <span id="gallery-color-badge" class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-bold shadow-sm">
                   Glacier White
                 </span>
@@ -625,19 +631,19 @@
 
             <!-- 4 Gallery Thumbnails -->
             <div class="grid grid-cols-4 gap-3">
-              <button onclick="setGalleryView('full')" id="thumb-full" class="gallery-thumb p-2.5 rounded-2xl border-2 border-sky-600 bg-sky-50/60 text-center transition">
+              <button type="button" onclick="setGalleryView('full')" id="thumb-full" class="gallery-thumb cursor-pointer p-2.5 rounded-2xl border-2 border-sky-600 bg-sky-50/60 text-center transition">
                 <div class="text-lg mb-0.5">🧴</div>
                 <div class="text-[11px] font-bold text-slate-900 leading-tight">Full Bottle</div>
               </button>
-              <button onclick="setGalleryView('led')" id="thumb-led" class="gallery-thumb p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
+              <button type="button" onclick="setGalleryView('led')" id="thumb-led" class="gallery-thumb cursor-pointer p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
                 <div class="text-lg mb-0.5">💡</div>
                 <div class="text-[11px] font-bold text-slate-700 leading-tight">LED Glow Mode</div>
               </button>
-              <button onclick="setGalleryView('storage')" id="thumb-storage" class="gallery-thumb p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
+              <button type="button" onclick="setGalleryView('storage')" id="thumb-storage" class="gallery-thumb cursor-pointer p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
                 <div class="text-lg mb-0.5">💊</div>
                 <div class="text-[11px] font-bold text-slate-700 leading-tight">Nutrition Pod</div>
               </button>
-              <button onclick="setGalleryView('solar')" id="thumb-solar" class="gallery-thumb p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
+              <button type="button" onclick="setGalleryView('solar')" id="thumb-solar" class="gallery-thumb cursor-pointer p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-sky-400 text-center transition">
                 <div class="text-lg mb-0.5">☀️</div>
                 <div class="text-[11px] font-bold text-slate-700 leading-tight">Solar &amp; Infuser</div>
               </button>
@@ -679,15 +685,15 @@
                 <span id="selected-color-name" class="text-xs font-bold text-sky-600">Glacier White</span>
               </div>
               <div class="grid grid-cols-3 gap-3">
-                <button onclick="selectColor('Glacier White', '#F8FAFC', '#0EA5E9')" id="color-btn-white" class="color-swatch-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-sky-600 bg-sky-50/50 text-left transition">
+                <button type="button" onclick="selectColor('Glacier White', '#F8FAFC', '#0EA5E9')" id="color-btn-white" class="color-swatch-btn cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border-2 border-sky-600 bg-sky-50/50 text-left transition">
                   <span class="w-5 h-5 rounded-full bg-white border border-slate-300 shadow-inner shrink-0"></span>
                   <span class="text-xs font-bold text-slate-900">Glacier White</span>
                 </button>
-                <button onclick="selectColor('Electric Cobalt', '#0284C7', '#38BDF8')" id="color-btn-cobalt" class="color-swatch-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition">
+                <button type="button" onclick="selectColor('Electric Cobalt', '#0284C7', '#38BDF8')" id="color-btn-cobalt" class="color-swatch-btn cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition">
                   <span class="w-5 h-5 rounded-full bg-sky-600 border border-sky-700 shrink-0"></span>
                   <span class="text-xs font-bold text-slate-800">Electric Cobalt</span>
                 </button>
-                <button onclick="selectColor('Stealth Blue', '#0F172A', '#0EA5E9')" id="color-btn-stealth" class="color-swatch-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition">
+                <button type="button" onclick="selectColor('Stealth Blue', '#0F172A', '#0EA5E9')" id="color-btn-stealth" class="color-swatch-btn cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition">
                   <span class="w-5 h-5 rounded-full bg-slate-900 border border-slate-700 shrink-0"></span>
                   <span class="text-xs font-bold text-slate-800">Stealth Blue</span>
                 </button>
@@ -701,7 +707,7 @@
                 <span class="text-xs text-slate-500">Free Malaysia Shipping</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button onclick="selectPackage('single')" id="pkg-btn-single" class="pkg-btn p-4 rounded-2xl border-2 border-sky-600 bg-sky-50/60 text-left transition relative">
+                <button type="button" onclick="selectPackage('single')" id="pkg-btn-single" class="pkg-btn cursor-pointer p-4 rounded-2xl border-2 border-sky-600 bg-sky-50/60 text-left transition relative">
                   <div class="flex items-center justify-between">
                     <span class="text-sm font-extrabold text-slate-950">Single Bottle</span>
                     <span class="text-sm font-black text-sky-700">RM 200</span>
@@ -709,7 +715,7 @@
                   <p class="text-xs text-slate-600 mt-1">1× Aqua Fusion 5-in-1 Bottle + Infuser + Nutrition Pod</p>
                 </button>
 
-                <button onclick="selectPackage('duo')" id="pkg-btn-duo" class="pkg-btn p-4 rounded-2xl border border-slate-200 hover:border-sky-400 bg-white text-left transition relative">
+                <button type="button" onclick="selectPackage('duo')" id="pkg-btn-duo" class="pkg-btn cursor-pointer p-4 rounded-2xl border border-slate-200 hover:border-sky-400 bg-white text-left transition relative">
                   <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-extrabold uppercase">Most Popular</span>
                   <div class="flex items-center justify-between">
                     <span class="text-sm font-extrabold text-slate-950">Gym Duo Pack (2×)</span>
@@ -725,13 +731,13 @@
               <div class="flex flex-col sm:flex-row gap-3">
                 <!-- Quantity Stepper -->
                 <div class="flex items-center justify-between sm:justify-center border border-slate-300 rounded-2xl px-4 py-3 bg-slate-50 sm:w-36">
-                  <button onclick="updateBuyQty(-1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-black text-slate-700 flex items-center justify-center transition">−</button>
+                  <button type="button" onclick="updateBuyQty(-1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-black text-slate-700 flex items-center justify-center transition cursor-pointer">−</button>
                   <span id="buybox-qty" class="font-extrabold text-base text-slate-950 px-3">1</span>
-                  <button onclick="updateBuyQty(1)" aria-label="Increase quantity" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-black text-slate-700 flex items-center justify-center transition">+</button>
+                  <button type="button" onclick="updateBuyQty(1)" aria-label="Increase quantity" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-black text-slate-700 flex items-center justify-center transition cursor-pointer">+</button>
                 </div>
 
                 <!-- Primary Add to Cart Button -->
-                <button onclick="addToCartFromBuyBox()" class="flex-1 py-4 px-6 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-base shadow-lg shadow-sky-600/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                <button type="button" onclick="addToCartFromBuyBox()" class="flex-1 py-4 px-6 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-base shadow-lg shadow-sky-600/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                   </svg>
@@ -740,7 +746,7 @@
               </div>
 
               <!-- Instant Express Checkout Trigger -->
-              <button onclick="openInstantCheckout()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <button type="button" onclick="openInstantCheckout()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
                 <span>Instant Checkout</span>
                 <span class="text-sky-400">→</span>
               </button>
@@ -913,7 +919,7 @@
         <h3 class="text-lg font-black text-slate-950">Your Gear Bag</h3>
         <p class="text-xs text-slate-500">Free Express Shipping across Malaysia</p>
       </div>
-      <button onclick="toggleCartDrawer()" aria-label="Close Cart" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      <button type="button" onclick="toggleCartDrawer()" aria-label="Close Cart" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
     </div>
 
     <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
@@ -929,7 +935,7 @@
         <span>Total</span>
         <span id="cart-total-display">RM 0</span>
       </div>
-      <button onclick="completeMockOrder()" class="w-full py-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-lg shadow-sky-600/25 transition">
+      <button type="button" onclick="completeMockOrder()" class="w-full py-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-lg shadow-sky-600/25 transition cursor-pointer">
         Proceed to Checkout
       </button>
     </div>
@@ -948,7 +954,7 @@
       <div class="mt-6 p-4 rounded-2xl bg-slate-100 text-xs text-slate-600 font-mono">
         ORDER REF: #AF-2026-8841 • GLOW &amp; STAY HYDRATED
       </div>
-      <button onclick="closeOrderModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition">
+      <button type="button" onclick="closeOrderModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
         Continue Exploring
       </button>
     </div>
@@ -959,7 +965,7 @@
   ====================================================================== -->
   <script>
     // ---------------------------------------------------------------------
-    // 1. HERO INTERACTIVE HOTSPOT DATA
+    // 1. HERO INTERACTIVE HOTSPOT DATA & FULL BOTTLE VIEW RESET
     // ---------------------------------------------------------------------
     const heroPartsData = {
       solar: {
@@ -987,9 +993,51 @@
     function highlightHeroPart(partKey) {
       const data = heroPartsData[partKey];
       if (!data) return;
+
       document.getElementById('hero-hotspot-label').textContent = data.tag;
       document.getElementById('hero-part-title').textContent = data.title;
       document.getElementById('hero-part-desc').textContent = data.desc;
+
+      const resetBtn = document.getElementById('hero-reset-btn');
+      if (resetBtn) resetBtn.classList.remove('hidden');
+
+      // Highlight selected SVG module and dim others slightly
+      ['solar', 'led', 'infuser', 'storage'].forEach((key) => {
+        const svgGroup = document.getElementById('hero-svg-' + key);
+        const btn = document.getElementById('hotspot-btn-' + key);
+        if (svgGroup) {
+          svgGroup.style.opacity = key === partKey ? '1' : '0.45';
+        }
+        if (btn) {
+          if (key === partKey) {
+            btn.classList.remove('bg-sky-500', 'text-slate-950');
+            btn.classList.add('bg-white', 'text-sky-700', 'ring-4', 'ring-sky-400/60', 'scale-110');
+          } else {
+            btn.classList.add('bg-sky-500', 'text-slate-950');
+            btn.classList.remove('bg-white', 'text-sky-700', 'ring-4', 'ring-sky-400/60', 'scale-110');
+          }
+        }
+      });
+    }
+
+    function resetHeroHotspot() {
+      document.getElementById('hero-hotspot-label').textContent = 'Full Bottle View';
+      document.getElementById('hero-part-title').textContent = '5-in-1 Modular Architecture';
+      document.getElementById('hero-part-desc').textContent =
+        'Click any numbered hardware node above to inspect the Solar Battery Cap, Smart LED Ring, Removable Fruit Infuser, or Detachable Nutrition Storage.';
+
+      const resetBtn = document.getElementById('hero-reset-btn');
+      if (resetBtn) resetBtn.classList.add('hidden');
+
+      ['solar', 'led', 'infuser', 'storage'].forEach((key) => {
+        const svgGroup = document.getElementById('hero-svg-' + key);
+        const btn = document.getElementById('hotspot-btn-' + key);
+        if (svgGroup) svgGroup.style.opacity = '1';
+        if (btn) {
+          btn.classList.add('bg-sky-500', 'text-slate-950');
+          btn.classList.remove('bg-white', 'text-sky-700', 'ring-4', 'ring-sky-400/60', 'scale-110');
+        }
+      });
     }
 
     // ---------------------------------------------------------------------
@@ -1008,52 +1056,4 @@
           { label: 'Material', value: 'BPA-Free Tritan', highlight: false },
           { label: 'Weight', value: '310g Ultralight', highlight: false }
         ],
-        actionHtml: `<a href="#purchase" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition inline-block">Configure Yours →</a>`,
-        renderVisual: () => `
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full text-center">
-            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
-              <span class="text-2xl mb-1.5">🥤</span>
-              <span class="text-xs font-extrabold text-white">1. Shaker</span>
-              <span class="text-[10px] text-slate-400 mt-0.5">Smooth vortex mix</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
-              <span class="text-2xl mb-1.5">🍋</span>
-              <span class="text-xs font-extrabold text-white">2. Infuser</span>
-              <span class="text-[10px] text-slate-400 mt-0.5">Removable core</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
-              <span class="text-2xl mb-1.5">💊</span>
-              <span class="text-xs font-extrabold text-white">3. Storage</span>
-              <span class="text-[10px] text-slate-400 mt-0.5">150ml twist pod</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col items-center justify-center">
-              <span class="text-2xl mb-1.5">💡</span>
-              <span class="text-xs font-extrabold text-white">4. Tracker</span>
-              <span class="text-[10px] text-slate-400 mt-0.5">LED intake alert</span>
-            </div>
-            <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400 flex flex-col items-center justify-center">
-              <span class="text-2xl mb-1.5">☀️</span>
-              <span class="text-xs font-extrabold text-sky-300">5. Solar Cap</span>
-              <span class="text-[10px] text-sky-200/80 mt-0.5">Cable-free power</span>
-            </div>
-          </div>
-        `
-      },
-      'led': {
-        telemetry: 'MODE: SMART LED HYDRATION REMINDER',
-        badge: 'Glow & Stay Hydrated',
-        title: 'Visual 360° Hydration Cue',
-        description: 'Never forget your daily water intake goal. When it is time to hydrate, the collar ring illuminates with a crisp ocean-blue pulse visible across the gym floor.',
-        metrics: [
-          { label: 'LED Spectrum', value: '470nm Ocean Blue', highlight: true },
-          { label: 'Alert Interval', value: 'Every 45 / 60 Min', highlight: false },
-          { label: 'Visibility', value: '360° Full Ring', highlight: false }
-        ],
-        actionHtml: `<button onclick="triggerLedDemoPulse()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-sky-500/30 transition">✨ Simulate LED Pulse</button>`,
-        renderVisual: () => `
-          <div class="flex flex-col items-center justify-center w-full py-2">
-            <div id="led-demo-ring" class="relative w-44 h-44 rounded-full flex items-center justify-center transition-all duration-500 ${ledPulseActive ? 'shadow-[0_0_55px_rgba(14,165,233,0.85)] border-4 border-sky-400 bg-sky-500/15' : 'border-4 border-slate-700 bg-slate-900'}">
-              <div class="w-32 h-32 rounded-full bg-obsidian border border-white/10 flex flex-col items-center justify-center text-center p-3">
-                <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400">INTAKE GOAL</span>
-                <span class="text-2xl font-black text-white mt-0.5">1,750<span class="text-xs font-normal text-slate-400">ml</span></span>
-              
+        actionHtml: `<a href="#purchase" class="px-4 py-2.5 rounded-xl bg-s
